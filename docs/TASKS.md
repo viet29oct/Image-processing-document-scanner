@@ -36,5 +36,6 @@ Phân luồng: **A** = phương pháp 1 + warp + enhance · **B** = phương ph�
 | T14c | **Tổng hợp và duyệt báo cáo**: kiểm số liệu, đối chiếu spec/code, chốt bản nộp | Việt | 6/1 | Mọi số khớp `experiments/results/`; không còn mục `CHƯA CÓ SỐ LIỆU`; bản cuối đã chốt | todo |
 | T15 | Slide + demo thử | Việt làm slide từ báo cáo; cả nhóm demo thử | 8/1 | Chạy demo trọn vẹn 1 lần | todo |
 | T16 | Tuần đệm: sửa lỗi, luyện hỏi đáp | cả nhóm | 10/1 | Mỗi người giải thích được phần mình | todo |
+| T17 | Thiết kế chung: `docs/DESIGN.md`, `pipeline.scan`, `methods.METHODS`, `utils` + test | Phi | 3/12 | Có sơ đồ, giao diện module, test pipeline qua | done |
 
 Thi/nộp: **12/01/2027** (hình thức chính xác: chưa rõ, cần hỏi GV).
