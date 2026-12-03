@@ -42,7 +42,9 @@ Chuyển sang nhánh của mình: `git checkout dev/huan` (hoặc `dev/phi`, `de
 **Bắt đầu mỗi buổi làm việc (3 bước):**
 1. Xem [docs/TASKS.md](docs/TASKS.md) và nhật ký tiến độ gần nhất (nếu có) để biết việc đã đổi gì.
 2. Cập nhật nhánh của mình: `git fetch origin` rồi `git merge origin/main`.
-3. Đối soát với [docs/spec.md](docs/spec.md) và [docs/CONVENTIONS.md](docs/CONVENTIONS.md) trước khi viết code.
+3. Đối soát với [docs/spec.md](docs/spec.md), [docs/DESIGN.md](docs/DESIGN.md) và [docs/CONVENTIONS.md](docs/CONVENTIONS.md) trước khi viết code.
+
+> Môn này thoáng và được dùng AI: các quy trình, quy ước, thiết kế trong repo là **định hướng**, không phải luật cứng. Thấy cách hợp lý hơn thì cứ làm, chỉ cần cập nhật tài liệu liên quan.
 
 ## 2. Cấu trúc thư mục
 
@@ -215,6 +217,7 @@ Tóm tắt từ buổi hướng dẫn 23/11/2026: [docs/reference/yeu-cau-giang-
 | File | Nội dung |
 |---|---|
 | [docs/spec.md](docs/spec.md) | Đặc tả đề tài: mục tiêu, output, không làm, cách kiểm chứng |
+| [docs/DESIGN.md](docs/DESIGN.md) | **Thiết kế**: sơ đồ luồng, module/giao diện, pipeline, đánh giá, công cụ nhãn, GUI, dàn ý báo cáo |
 | [docs/PROCESS.md](docs/PROCESS.md) | Quy trình chung đầy đủ |
 | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) | Môi trường, thông số, quy ước |
 | [docs/TASKS.md](docs/TASKS.md) | Bảng task T01–T16 |
