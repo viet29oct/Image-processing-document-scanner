@@ -1,14 +1,14 @@
-# Lịch (lùi từ 12/01/2027)
+# Lịch (xong hết trước thi 1 tuần)
 
-| Tuần | Việc chính |
+Chi tiết từng người, từng ngày: [TASKS.md](TASKS.md). Cổng **XONG HẾT: 5/1/2027**; thi/nộp **12/1/2027**.
+
+| Tuần | Trọng tâm |
 |---|---|
-| 23/11–29/11 | Chốt đề tài trong sheet, `spec.md`, khung repo, bắt đầu chụp ảnh |
-| 30/11–6/12 | Phương pháp 1 + perspective warp; chụp xong ảnh |
-| 7/12–13/12 | Phương pháp 2; công cụ đánh dấu 4 góc chuẩn |
-| 14/12–20/12 | Chạy đánh giá, bảng kết quả; cảnh báo chất lượng; enhance |
-| 21/12–27/12 | GUI; Hough nếu còn thời gian. **27/12: dừng thêm tính năng** |
-| 28/12–3/1 | Mỗi người gửi phần kỹ thuật cho Huấn (29/12); Huấn viết báo cáo chính (3/1) |
-| 4/1–10/1 | Việt tổng hợp và duyệt báo cáo (6/1), làm slide (8/1); demo thử, sửa lỗi, luyện hỏi đáp |
-| **12/1/2027** | **Thi / nộp** |
+| 7/12 → 13/12 | Chụp và gán nhãn ≥ 40 ảnh; warp, PP1, PP2 chạy qua `pipeline.scan` |
+| 14/12 → 20/12 | `run_compare` + biểu đồ; quality, enhance; chỉnh tham số; quyết định Hough; xương sống báo cáo |
+| 21/12 → 27/12 | **21/12** chốt tham số + số liệu · **23/12** GUI xong, dừng tính năng · **26/12** các phần viết gửi Huấn |
+| 28/12 → 3/1 | **30/12** bản nháp đầy đủ · **1/1** Việt duyệt xong · **3/1** chốt báo cáo + slide |
+| 4/1 → 5/1 | **4/1** demo thử từ repo sạch · **5/1 XONG HẾT** |
+| 6/1 → 12/1 | Chỉ luyện hỏi đáp; **12/1 thi/nộp** |
 
-Đây là ước lượng, chưa kiểm chứng. Điều chỉnh khi biết thêm hình thức thi và hạn nộp báo cáo.
+Đây là ước lượng, chưa kiểm chứng. Điều chỉnh khi biết hình thức thi và hạn nộp thật (T18).
