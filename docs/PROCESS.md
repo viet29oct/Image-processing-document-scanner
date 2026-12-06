@@ -25,7 +25,7 @@ Bản nhẹ cho môn 2 tín. Mục đích: ai cũng biết mình làm gì, làm 
 
 ## 4. Cuộc họp và liên lạc
 - Họp ngắn 15 phút mỗi tuần (hoặc nhắn nhóm): tuần trước xong gì, tuần này làm gì, vướng gì.
-- Mốc cứng: **27/12/2026 dừng thêm tính năng**, sau đó chỉ sửa lỗi và viết báo cáo.
+- Mốc cứng: **23/12/2026 dừng thêm tính năng; 5/1/2027 xong hết**, sau đó chỉ sửa lỗi và viết báo cáo.
 
 ## 5. Dùng AI
 - Được dùng thoải mái để viết code, giải thích, soạn báo cáo. Agent mẫu nằm ở `.claude/agents/`.

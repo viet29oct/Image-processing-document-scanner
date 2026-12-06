@@ -3,12 +3,14 @@
 **Nhánh:** `dev/viet` (chủ repo)
 
 ## Phụ trách
-- Chụp và quản lý dữ liệu (T03), công cụ đánh dấu 4 góc chuẩn (T07)
-- Đánh giá và so sánh → `experiments/run_compare.py`, `src/snapdocs/evaluate.py` (T08)
-- GUI hai cửa sổ → `app/` (T11)
-- Viết phần dữ liệu, đánh giá, GUI trong báo cáo (T14a, gửi Huấn trước 29/12)
-- **Tổng hợp và duyệt báo cáo (T14c, 6/1):** nhận bản nháp của Huấn, kiểm mọi số với `experiments/results/`, đối chiếu mô tả phương pháp với code và `docs/spec.md`, góp ý, chốt bản nộp
-- Làm slide từ báo cáo (T15, 8/1); có quyền merge PR (cùng Phi), được tự merge PR của mình; merge PR của Huấn sau khi xem nhanh
+- Chụp và quản lý dữ liệu (9/12), công cụ đánh dấu 4 góc chuẩn (9/12; gán nhãn xong 12/12)
+- Đánh giá và so sánh → `experiments/run_compare.py`, `src/snapdocs/evaluate.py` (15–21/12)
+- GUI hai cửa sổ → `app/` (23/12)
+- Viết phần dữ liệu, đánh giá, GUI trong báo cáo (gửi Huấn trước **26/12**)
+- **Tổng hợp và duyệt báo cáo (duyệt xong **1/1**):** nhận bản nháp của Huấn, kiểm mọi số với `experiments/results/`, đối chiếu mô tả phương pháp với code và `docs/spec.md`, góp ý, chốt bản nộp
+- Làm slide từ báo cáo (2/1); có quyền merge PR (cùng Phi), được tự merge PR của mình; merge PR của Huấn sau khi xem nhanh
+
+**Kế hoạch từng tuần, từng ngày + checklist: [docs/TASKS.md](../TASKS.md)** (mọi thứ xong trước 5/1; tuần cuối chỉ luyện).
 
 ## Cần đọc/học
 - Tkinter cơ bản (hoặc OpenCV HighGUI nếu muốn nhẹ hơn)

@@ -1,97 +1,153 @@
 # Tasks
 
-Phân công dưới đây là **đề xuất**, nhóm duyệt/đổi được. Trạng thái: `todo` / `doing` / `done`. Hạn là **23:59 của ngày ghi**. Lập 6/12/2026; thi/nộp **12/01/2027** (hình thức chính xác: chưa rõ, cần hỏi GV).
+Kế hoạch theo **người × tuần**, thiết kế để **mọi thứ xong trước ngày thi 1 tuần**: cổng "XONG HẾT" là **5/1/2027**; tuần 6/1 → 12/1 chỉ luyện hỏi đáp và sửa lỗi nhỏ, **không thêm tính năng, không đổi báo cáo lớn**. Thi/nộp **12/01/2027** (hình thức chính xác: chưa rõ, xem T18).
 
-Phân luồng: **A** = phương pháp 1 + warp + enhance · **B** = phương pháp 2 + cảnh báo chất lượng · **C** = dữ liệu + nhãn + đánh giá + GUI.
+Hạn là **23:59 của ngày ghi**. Phân công là **đề xuất**, nhóm duyệt/đổi được; đổi thì cập nhật file này. Tích `[x]` khi xong. Lập 6/12/2026.
 
-## Vai trò và công việc chính
+## Vai trò
 
-| Người | Luồng | Công việc chính (code) | Vai trò báo cáo |
+| Người | Luồng | Code | Báo cáo |
 |---|---|---|---|
-| **Phi** | A | T04 Canny + Contour, T05 warp, T10 enhance, T12 Hough (tuỳ chọn) | Viết phần kỹ thuật của mình (PP1, warp, enhance) gửi Huấn |
-| **Huấn** | B | T06 Otsu/Adaptive + Morphology + Hull, T09 cảnh báo chất lượng | **Viết báo cáo chính** (chủ biên): xương sống, phần PP2 + chất lượng, ghép phần của người khác |
-| **Việt** | C | T03 dữ liệu, T07 công cụ nhãn, T08 đánh giá, T11 GUI | **Tổng hợp và duyệt báo cáo**: kiểm số liệu, đối chiếu spec, chốt bản nộp; làm slide |
+| **Phi** | A | warp, PP1 (Canny + Contour), enhance, Hough (tuỳ chọn) | Viết phần kỹ thuật của mình, gửi Huấn |
+| **Huấn** | B | PP2 (Otsu/Adaptive + Morphology + Hull), cảnh báo chất lượng | **Viết báo cáo chính** (chủ biên) |
+| **Việt** | C | dữ liệu, công cụ nhãn, `run_compare`, GUI | **Tổng hợp và duyệt báo cáo**, chốt bản nộp, làm slide |
 
-**Quyền merge:** chỉ Phi và Việt, được tự merge PR của mình. Huấn chỉ tạo commit và PR; PR của Huấn do Phi hoặc Việt xem nhanh rồi merge.
+**Quyền merge:** chỉ Phi và Việt, được tự merge PR của mình. Huấn tạo commit và PR; PR của Huấn do Phi hoặc Việt xem nhanh rồi merge.
 
-## Quy ước theo dõi
-- **Mốc đồng bộ mỗi Chủ nhật (13/12, 20/12, 27/12, 3/1, 10/1):** mỗi người đã push nhánh `dev/<tên>` và cập nhật trạng thái các task của mình trong file này; cả nhóm nhắn nhanh "xong gì / vướng gì".
-- Trễ hạn quá 2 ngày hoặc vướng thì báo cả nhóm để chia lại việc, không chờ đến mốc sau.
-- Phụ thuộc chính: **ảnh (T03)** và **nhãn (T07)** là đầu vào của đánh giá (T08) và chỉnh tham số (T04, T06, T09, T10) → ưu tiên làm sớm.
+## Mốc chung
 
-## Lịch chi tiết theo tuần
+| Ngày | Mốc | Điều kiện đạt |
+|---|---|---|
+| 13/12 (CN) | **ĐB1** | Có ≥ 40 ảnh + nhãn; warp, PP1, PP2 chạy qua `pipeline.scan` |
+| 20/12 (CN) | **ĐB2 — chốt lõi** | `run_compare` có bảng PP1 vs PP2; quality + enhance xong; Hough: quyết định làm hay bỏ |
+| 21/12 | **Chốt tham số + số liệu** | Việt chạy lại `run_compare` lần cuối → `experiments/results/` là bản dùng cho báo cáo |
+| 23/12 | **Dừng thêm tính năng** | GUI xong; từ đây chỉ sửa lỗi |
+| 26/12 | **Đủ phần viết** | Phi, Việt gửi phần kỹ thuật cho Huấn |
+| 30/12 | **Bản nháp báo cáo đầy đủ** | Huấn giao Việt |
+| 1/1 | **Duyệt xong** | Việt trả góp ý, đã kiểm số với `results/` |
+| 3/1 (CN) | **Chốt bản nộp** | Báo cáo bản cuối + slide xong |
+| 4/1 | **Demo thử** | Cả nhóm chạy demo trọn vẹn trên máy sẽ dùng, từ repo sạch |
+| **5/1** | **XONG HẾT** | Repo sạch, báo cáo + slide + demo sẵn sàng; không còn việc mở |
+| 6/1 → 12/1 | Luyện | Hỏi đáp chéo, không đổi nội dung lớn |
 
-### Tuần 1 — 7/12 → 13/12: dữ liệu và hai phương pháp đầu
+Mỗi Chủ nhật (13/12, 20/12, 27/12, 3/1): mỗi người **push nhánh `dev/<tên>`**, cập nhật checklist trong file này, nhắn nhóm "xong gì / vướng gì". Trễ quá 2 ngày hoặc vướng thì báo ngay để chia lại việc.
 
-| ID | Việc | Người | Hạn | Xong khi |
-|---|---|---|---|---|
-| T17a | Merge PR #3 (thiết kế chung) vào `main` | Phi | 7/12 | `main` có `DESIGN.md`, `pipeline.py` |
-| T00 | Mỗi người merge `origin/main` vào nhánh của mình, đổi remote sang tên repo mới, đọc `docs/DESIGN.md` | Huấn, Việt | 7/12 | `dev/huan`, `dev/viet` có commit đầu tiên (push) |
-| T03a | Chụp ≥ 15 ảnh/người, phủ 5 điều kiện (≥ 3 ảnh mỗi điều kiện), gửi Việt | Phi, Huấn, Việt | 8/12 | Ảnh gốc gửi vào nhóm / thư mục chung |
-| T05 | `warp.warp` + test ảnh tổng hợp (góc biết trước, kiểm kích thước đầu ra) | Phi | 8/12 | PR vào `main`, test qua |
-| T03b | Gom ảnh cả nhóm, resize ≤ 1600 px, đặt tên `<điều-kiện>_<NNN>.jpg`, commit vào `data/raw/` (≥ 40 ảnh, mỗi điều kiện ≥ 8) | Việt | 9/12 | `data/raw/` đủ ảnh; PR vào `main` |
-| T07a | `experiments/annotate.py`: click 4 góc → JSON, hoàn tác, bỏ qua (xem `DESIGN.md` mục 4) | Việt | 9/12 | Chạy được trên ≥ 3 ảnh, JSON đúng định dạng |
-| T04 | `detect_canny.detect` (Canny → contour → approxPolyDP) + test ảnh tổng hợp | Phi | 10/12 | PR vào `main`, test qua, chạy được qua `pipeline.scan` |
-| T06 | `detect_threshold.detect` (Otsu/Adaptive → closing → hull) + test ảnh tổng hợp | Huấn | 11/12 | PR từ `dev/huan`, test qua, chạy qua `pipeline.scan` |
-| T07b | Gán nhãn 4 góc toàn bộ ảnh trong `data/raw/` | Việt, Huấn (chia đôi) | 12/12 | Mỗi ảnh có JSON trong `data/annotations/` |
-| T04b | Chạy PP1 trên ảnh thật, lưu 5 ảnh thành công + 3 ảnh thất bại, ghi nhận xét ngắn vào `docs/DECISIONS.md` | Phi | 13/12 | Có ảnh minh hoạ + nhận xét |
-| T06b | Như trên cho PP2 | Huấn | 13/12 | Có ảnh minh hoạ + nhận xét |
-| T09a | Thử đo độ mờ (phương sai Laplacian) trên ảnh mẫu, ghi số vài ảnh rõ/mờ | Huấn | 13/12 | Có bảng số nháp |
-| ĐB1 | **Mốc đồng bộ 13/12** | cả nhóm | 13/12 | PP1, PP2, warp chạy được; ≥ 40 ảnh; nhãn xong |
+Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_compare` (tuần 2); **số liệu chốt 21/12** là đầu vào của báo cáo.
 
-### Tuần 2 — 14/12 → 20/12: đánh giá và chất lượng
+---
 
-| ID | Việc | Người | Hạn | Xong khi |
-|---|---|---|---|---|
-| T08a | `experiments/run_compare.py`: chạy mọi phương pháp, ghi `per_image.csv`, `summary.csv` | Việt | 17/12 | Chạy end-to-end trên ảnh thật |
-| T10 | `enhance.enhance`: equalize, CLAHE, Otsu, Adaptive; script so sánh trước/sau trên vài ảnh | Phi | 18/12 | PR vào `main`, test qua, có ảnh trước/sau |
-| T08b | Biểu đồ `accuracy_by_condition.png`, ảnh thất bại vào `experiments/failures/`; chạy lại sau khi PP1/PP2 chỉnh tham số | Việt | 19/12 | `experiments/results/` đầy đủ |
-| T04c, T06c | Chỉnh tham số PP1, PP2 dựa trên kết quả T08a (ghi lý do vào `DECISIONS.md`) | Phi, Huấn | 19/12 | Tỉ lệ đúng cải thiện hoặc ghi rõ vì sao không |
-| T09 | `quality.check`: mờ, quá xa, nghiêng; ngưỡng lấy từ phân bố trên ảnh thật; test | Huấn | 19/12 | PR từ `dev/huan`, ngưỡng ghi vào `DECISIONS.md` |
-| T12a | **Quyết định có làm Hough không** (làm nếu PP1, PP2, T08 xong và còn thời gian) | cả nhóm | 20/12 | Ghi quyết định vào `DECISIONS.md` |
-| ĐB2 | **Mốc đồng bộ 20/12** | cả nhóm | 20/12 | Có bảng kết quả so sánh PP1 vs PP2 theo điều kiện |
+## Kế hoạch của Phi (luồng A)
 
-### Tuần 3 — 21/12 → 27/12: giao diện và dừng tính năng
+### Tuần 1 (7/12 → 13/12) — warp, PP1, ảnh
+- [ ] **7/12** Merge PR #3 (thiết kế chung) vào `main`
+- [ ] **8/12** Chụp ≥ 15 ảnh (≥ 3 ảnh mỗi điều kiện), gửi Việt
+- [ ] **8/12** `warp.warp` + test: kích thước đầu ra đúng, góc tổng hợp sai số < 1 px
+- [ ] **10/12** `detect_canny.detect` (Canny → contour → approxPolyDP) + test ảnh tổng hợp; chạy được qua `pipeline.scan`
+- [ ] **11/12** PR warp + PP1 vào `main`, test qua
+- [ ] **12/12** Gán nhãn phần ảnh Việt chia cho mình (~1/3)
+- [ ] **13/12** Chạy PP1 trên ảnh thật: lưu 5 ảnh thành công + 3 thất bại, nhận xét ngắn vào `DECISIONS.md`; push `dev/phi`
 
-| ID | Việc | Người | Hạn | Xong khi |
-|---|---|---|---|---|
-| T11 | GUI hai cửa sổ trong `app/` (xem `DESIGN.md` mục 5) | Việt | 26/12 | Mở ảnh, chọn phương pháp, xem ảnh gốc/đã quét/cảnh báo |
-| T12 | *(tuỳ chọn)* Hough Line: `detect_hough.py` + thêm vào `METHODS` + chạy lại `run_compare` | Phi | 26/12 | Chỉ làm nếu T12a quyết định làm |
-| T13 | **Dừng thêm tính năng** (sau mốc này chỉ sửa lỗi và viết báo cáo) | cả nhóm | 27/12 | Không merge tính năng mới |
-| ĐB3 | **Mốc đồng bộ 27/12** | cả nhóm | 27/12 | `main` chạy được GUI + `run_compare` trọn vẹn |
+### Tuần 2 (14/12 → 20/12) — enhance, chỉnh PP1
+- [ ] **16/12** `enhance.enhance` (equalize, CLAHE, Otsu, Adaptive) + test
+- [ ] **17/12** Script so sánh trước/sau trên ≥ 5 ảnh → `experiments/results/enhance_*.png`
+- [ ] **18/12** Chỉnh tham số PP1 dựa trên kết quả `run_compare` (ghi lý do vào `DECISIONS.md`)
+- [ ] **19/12** Cùng nhóm quyết định có làm Hough không (ghi `DECISIONS.md`)
+- [ ] **20/12** Chốt PP1 + enhance, merge `main`; push `dev/phi`
 
-### Tuần 4 — 28/12 → 3/1: viết báo cáo
+### Tuần 3 (21/12 → 27/12) — Hough (tuỳ chọn), viết phần của mình
+- [ ] **21/12** Tham số PP1 đã chốt (không đổi nữa)
+- [ ] **22/12** *(chỉ nếu quyết định làm)* `detect_hough.py` + thêm vào `METHODS` + test; Việt chạy lại `run_compare`
+- [ ] **23/12** Mọi code của Phi đã vào `main` (dừng tính năng)
+- [ ] **25/12** Viết phần kỹ thuật PP1, warp, enhance (Hough nếu có) vào `report/sections/phi.md`: mô tả đúng với code, hình/bảng từ `experiments/results/`, đánh dấu phần ngoài slide
+- [ ] **26/12** Gửi Huấn
+- [ ] **27/12** Push `dev/phi`; kiểm tra README mục "Bắt đầu nhanh" chạy được từ clone mới
 
-| ID | Việc | Người | Hạn | Xong khi |
-|---|---|---|---|---|
-| T14a | Mỗi người viết phần kỹ thuật của mình, gửi Huấn: Phi (PP1, warp, enhance, Hough nếu có), Việt (dữ liệu, đánh giá, GUI), Huấn (PP2, chất lượng) | Phi, Việt, Huấn | 29/12 | Đúng với code, hình/bảng từ `experiments/` |
-| T14b | **Báo cáo chính**: xương sống, ghép các phần, văn phong thống nhất (dàn ý ở `DESIGN.md` mục 6) | Huấn | 3/1 | Bản nháp đủ mục, không còn `CHƯA CÓ SỐ LIỆU` |
-| ĐB4 | **Mốc đồng bộ 3/1** | cả nhóm | 3/1 | Bản nháp báo cáo đã đưa Việt |
+### Tuần 4 (28/12 → 3/1) — rà soát
+- [ ] **30/12** Đọc bản nháp báo cáo, sửa chỗ sai liên quan phần mình (gửi Huấn)
+- [ ] **1/1** Rà code: xoá file thừa, đảm bảo `pytest` qua trên `main`
+- [ ] **3/1** Đọc bản chốt; kiểm số trong phần mình khớp `results/`
+- [ ] **4/1** Demo thử cùng nhóm
+- [ ] **5/1** XONG HẾT
 
-### Tuần 5 — 4/1 → 10/1: duyệt, slide, luyện
+### Tuần 5 (6/1 → 12/1) — chỉ luyện
+- [ ] Nắm phần mình (xem `docs/members/phi.md`), hỏi đáp chéo với Huấn, Việt
 
-| ID | Việc | Người | Hạn | Xong khi |
-|---|---|---|---|---|
-| T14c | **Tổng hợp và duyệt báo cáo**: kiểm số với `experiments/results/`, đối chiếu spec/code, góp ý, chốt bản nộp | Việt | 6/1 | Bản chốt; Huấn sửa theo góp ý |
-| T14d | Sửa báo cáo theo góp ý của Việt | Huấn | 7/1 | Bản cuối |
-| T15a | Làm slide từ báo cáo | Việt | 8/1 | Slide đủ |
-| T15b | Demo thử trọn vẹn 1 lần trên máy sẽ dùng; sửa lỗi phát sinh | cả nhóm | 9/1 | Demo chạy không lỗi |
-| T16 | Luyện hỏi đáp: mỗi người nắm phần mình, hỏi chéo | cả nhóm | 10/1 | Mỗi người trả lời được phần mình |
-| ĐB5 | **Mốc đồng bộ 10/1**; nộp/thi **12/1** | cả nhóm | 10/1 | Mọi thứ đã sẵn sàng |
+---
 
-## Việc chung và đã xong
+## Kế hoạch của Huấn (luồng B + báo cáo chính)
+
+### Tuần 1 (7/12 → 13/12) — PP2, ảnh
+- [ ] **7/12** `git merge origin/main` vào `dev/huan`, đổi remote sang tên repo mới, đọc `docs/DESIGN.md`; **push** (commit đầu tiên)
+- [ ] **8/12** Chụp ≥ 15 ảnh (≥ 3 ảnh mỗi điều kiện), gửi Việt
+- [ ] **11/12** `detect_threshold.detect` (Otsu/Adaptive → closing → convex hull → 4 điểm) + test ảnh tổng hợp; chạy được qua `pipeline.scan`; mở PR
+- [ ] **12/12** Gán nhãn phần ảnh Việt chia cho mình (~1/3)
+- [ ] **13/12** Chạy PP2 trên ảnh thật: lưu 5 ảnh thành công + 3 thất bại, nhận xét vào `DECISIONS.md`; bảng nháp độ mờ (phương sai Laplacian) cho ≥ 10 ảnh rõ/mờ; push `dev/huan`
+
+### Tuần 2 (14/12 → 20/12) — chất lượng, khung báo cáo
+- [ ] **18/12** Chỉnh tham số PP2 dựa trên `run_compare` (ghi lý do vào `DECISIONS.md`)
+- [ ] **19/12** `quality.check` (mờ, quá xa, nghiêng) + test; ngưỡng lấy từ phân bố trên ảnh thật, ghi vào `DECISIONS.md`; mở PR
+- [ ] **20/12** Dựng xương sống báo cáo `report/report.md` theo dàn ý `DESIGN.md` mục 6 (tiêu đề từng chương, ghi chú nguồn); push `dev/huan`
+
+### Tuần 3 (21/12 → 27/12) — viết báo cáo
+- [ ] **21/12** Tham số PP2 + ngưỡng quality đã chốt
+- [ ] **23/12** Mọi code của Huấn đã vào `main` (dừng tính năng)
+- [ ] **24/12** Viết chương 1–2 (mở đầu, cơ sở lý thuyết gắn với slide Ch2–Ch4; nêu phần ngoài slide)
+- [ ] **26/12** Viết phần PP2 + cảnh báo chất lượng; nhận phần của Phi và Việt
+- [ ] **27/12** Ghép bản v0; push `dev/huan`
+
+### Tuần 4 (28/12 → 3/1) — hoàn thiện báo cáo
+- [ ] **30/12** Bản nháp **đầy đủ** (đủ 7 mục, không còn `CHƯA CÓ SỐ LIỆU`) giao Việt
+- [ ] **2/1** Sửa theo góp ý của Việt
+- [ ] **3/1** Bản cuối vào `report/`
+- [ ] **4/1** Demo thử cùng nhóm
+- [ ] **5/1** XONG HẾT
+
+### Tuần 5 (6/1 → 12/1) — chỉ luyện
+- [ ] Nắm phần mình (`docs/members/huan.md`) và toàn bộ báo cáo chính; hỏi đáp chéo
+
+---
+
+## Kế hoạch của Việt (luồng C + duyệt báo cáo)
+
+### Tuần 1 (7/12 → 13/12) — dữ liệu, nhãn
+- [ ] **7/12** `git merge origin/main` vào `dev/viet`, đổi remote sang tên repo mới, đọc `docs/DESIGN.md`; **push**
+- [ ] **8/12** Chụp ≥ 15 ảnh (≥ 3 ảnh mỗi điều kiện)
+- [ ] **9/12** Gom ảnh cả nhóm, resize ≤ 1600 px, đặt tên `<điều-kiện>_<NNN>.jpg`, commit vào `data/raw/` (≥ 40 ảnh, mỗi điều kiện ≥ 8); chia ảnh để gán nhãn làm 3 phần
+- [ ] **9/12** `experiments/annotate.py` (click 4 góc → JSON, hoàn tác, bỏ qua; xem `DESIGN.md` mục 4); chạy được trên ≥ 3 ảnh
+- [ ] **12/12** Gán nhãn phần của mình; kiểm tra **mọi ảnh có JSON** trong `data/annotations/`
+- [ ] **13/12** Gửi câu hỏi cho GV (T18: hình thức thi, hạn nộp, số trang, thang điểm); push `dev/viet`
+
+### Tuần 2 (14/12 → 20/12) — đánh giá
+- [ ] **15/12** `experiments/run_compare.py` chạy được với danh sách `METHODS` hiện có (đọc ảnh + nhãn, ghi `per_image.csv`)
+- [ ] **17/12** `run_compare` chạy end-to-end PP1 + PP2: `summary.csv` (điều kiện × phương pháp)
+- [ ] **18/12** Biểu đồ `accuracy_by_condition.png`; ảnh thất bại vào `experiments/failures/`; báo Phi, Huấn kết quả để chỉnh tham số
+- [ ] **20/12** `results/` bản v1, merge `main`; push `dev/viet`
+
+### Tuần 3 (21/12 → 27/12) — chốt số liệu, GUI
+- [ ] **21/12** Chạy lại `run_compare` sau khi Phi, Huấn chốt tham số → **`results/` bản dùng cho báo cáo**
+- [ ] **23/12** GUI hai cửa sổ trong `app/` (mở ảnh, chọn phương pháp từ `METHODS`, xem ảnh gốc / đã quét / cảnh báo; xem `DESIGN.md` mục 5) merge `main` — dừng tính năng
+- [ ] **25/12** Viết phần dữ liệu, đánh giá, GUI vào `report/sections/viet.md`
+- [ ] **26/12** Gửi Huấn
+- [ ] **27/12** Push `dev/viet`
+
+### Tuần 4 (28/12 → 3/1) — duyệt báo cáo, slide
+- [ ] **30/12** Nhận bản nháp của Huấn
+- [ ] **1/1** **Duyệt xong**: kiểm mọi số với `experiments/results/`, đối chiếu mô tả với code và `docs/spec.md`, gửi góp ý
+- [ ] **2/1** Làm slide từ báo cáo
+- [ ] **3/1** Chốt bản nộp (báo cáo + slide)
+- [ ] **4/1** Chủ trì demo thử từ repo sạch (clone mới → cài → chạy GUI + `run_compare`)
+- [ ] **5/1** XONG HẾT: repo sạch, `main` chạy được, bản nộp đã lưu
+
+### Tuần 5 (6/1 → 12/1) — chỉ luyện
+- [ ] Nắm phần mình (`docs/members/viet.md`), hỏi đáp chéo
+
+---
+
+## Việc chung
 
 | ID | Việc | Người | Hạn | Trạng thái |
 |---|---|---|---|---|
 | T01 | Cập nhật sheet đăng ký của lớp theo tên đề tài đã chốt | cả nhóm | 29/11 | todo *(chưa kiểm tra sheet)* |
 | T02 | Dựng khung repo, quy trình, nhánh | Phi | 29/11 | done |
-| T17 | Thiết kế chung: `DESIGN.md`, `pipeline.scan`, `methods.METHODS`, `utils` + test | Phi | 3/12 | done (PR #3 chờ merge) |
-| T18 | Hỏi GV: hình thức thi, hạn nộp, số trang, thang điểm (xem README mục 8) | Việt (hoặc ai gặp GV) | 13/12 | todo |
-
-## Tóm tắt theo người
-
-**Phi:** 7/12 merge PR #3 · 8/12 T05 warp · 10/12 T04 PP1 · 13/12 T04b ảnh minh hoạ · 18/12 T10 enhance · 19/12 chỉnh tham số PP1 · 26/12 T12 Hough (tuỳ chọn) · 29/12 viết phần kỹ thuật PP1/warp/enhance.
-
-**Huấn:** 7/12 merge main vào `dev/huan` và push · 11/12 T06 PP2 · 13/12 T06b, T09a · 19/12 T09 chất lượng, chỉnh tham số PP2 · 29/12 viết phần PP2 + chất lượng · 3/1 **báo cáo chính** · 7/1 sửa theo góp ý.
-
-**Việt:** 7/12 merge main vào `dev/viet` và push · 9/12 T03b gom ảnh, T07a công cụ nhãn · 12/12 T07b gán nhãn · 17/12 T08a `run_compare` · 19/12 T08b biểu đồ · 26/12 T11 GUI · 29/12 viết phần dữ liệu/đánh giá/GUI · 6/1 **duyệt báo cáo** · 8/1 slide.
+| T17 | Thiết kế chung (`DESIGN.md`, `pipeline.scan`, `methods`, `utils`) | Phi | 3/12 | done (PR #3 chờ merge) |
+| T18 | Hỏi GV: hình thức thi, hạn nộp, số trang, thang điểm, có nộp code không | Việt | 13/12 | todo |

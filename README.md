@@ -10,7 +10,7 @@ Từ ảnh chụp giấy tờ/văn bản bằng điện thoại (nghiêng, nền
 
 Đánh giá trên bộ ảnh tự chụp theo điều kiện: tỉ lệ tìm đúng 4 góc, sai số góc (px).
 
-**Thi/nộp: 12/01/2027.** Dừng thêm tính năng: **27/12/2026**. Chi tiết lịch: [docs/SCHEDULE.md](docs/SCHEDULE.md).
+**Thi/nộp: 12/01/2027.** Xong hết trước thi 1 tuần (**5/1**); dừng thêm tính năng **23/12/2026**. Chi tiết lịch: [docs/SCHEDULE.md](docs/SCHEDULE.md).
 
 ## Mục lục
 
@@ -85,7 +85,7 @@ Bản nhẹ cho môn 2 tín. Đầy đủ: [docs/PROCESS.md](docs/PROCESS.md).
 
 **Họp và mốc**
 - Họp 15 phút mỗi tuần (hoặc nhắn nhóm): tuần trước xong gì, tuần này làm gì, vướng gì.
-- **27/12/2026 dừng thêm tính năng**; sau đó chỉ sửa lỗi và viết báo cáo.
+- **23/12/2026 dừng thêm tính năng; 5/1/2027 xong hết**; sau đó chỉ sửa lỗi và viết báo cáo.
 
 **Dùng AI:** được dùng thoải mái, nhưng tự chạy và tự đọc lại; không nộp thứ mình không giải thích được. Không dán mã sinh viên, email vào prompt hay repo (repo công khai).
 
@@ -137,61 +137,35 @@ Ngưỡng cảnh báo chất lượng (mờ, quá xa, lệch) **chưa đặt**: 
 
 ## 5. Việc cần làm (checklist tổng)
 
-Phân công là **đề xuất**, nhóm duyệt/đổi trong tuần đầu. Bảng đầy đủ (người, hạn, trạng thái): [docs/TASKS.md](docs/TASKS.md).
+Kế hoạch **theo người × tuần × ngày, kèm checklist**: [docs/TASKS.md](docs/TASKS.md). Mục tiêu: **mọi thứ xong trước thi 1 tuần** (cổng **XONG HẾT 5/1/2027**); tuần 6/1 → 12/1 chỉ luyện hỏi đáp. Phân công là đề xuất, nhóm đổi được.
 
-**Việc chung**
-- [ ] T01 — Cập nhật sheet đăng ký của lớp theo tên đề tài đã chốt (hạn 29/11)
-- [x] T02 — Dựng khung repo, quy trình, quy chuẩn, nhánh (Phi, xong)
-- [ ] T12 — *(tuỳ chọn)* Phương pháp 3: Hough Line, chỉ làm nếu T04–T11 xong (hạn 27/12)
-- [ ] T13 — Dừng thêm tính năng (27/12)
-- [ ] T15 — Slide + demo thử (hạn 8/1)
-- [ ] T16 — Tuần đệm: sửa lỗi, luyện hỏi đáp (hạn 10/1)
-
-**Vai trò và công việc chính** (chi tiết ở mục 6)
+| Mốc | Ngày |
+|---|---|
+| ĐB1: ≥ 40 ảnh + nhãn; warp, PP1, PP2 chạy qua `pipeline.scan` | 13/12 |
+| ĐB2: bảng so sánh PP1 vs PP2; quality + enhance xong; quyết định Hough | 20/12 |
+| Chốt tham số + số liệu (`results/` dùng cho báo cáo) | 21/12 |
+| **Dừng thêm tính năng** (GUI xong) | 23/12 |
+| Phi, Việt gửi phần kỹ thuật cho Huấn | 26/12 |
+| Bản nháp báo cáo đầy đủ (Huấn → Việt) | 30/12 |
+| Việt duyệt xong | 1/1 |
+| Chốt báo cáo + slide | 3/1 |
+| Demo thử từ repo sạch | 4/1 |
+| **XONG HẾT** | **5/1** |
+| Luyện hỏi đáp; **thi/nộp** | 6/1 → 12/1 |
 
 | Người | Công việc chính (code) | Vai trò báo cáo |
 |---|---|---|
-| **Phi** | T04 Canny + Contour, T05 warp, T10 enhance | Viết phần kỹ thuật của mình (T14a), gửi Huấn |
-| **Huấn** | T06 Otsu/Adaptive + Morphology + Hull, T09 cảnh báo chất lượng | **Viết báo cáo chính** (T14b) |
-| **Việt** | T03 dữ liệu, T07 công cụ nhãn, T08 đánh giá, T11 GUI | **Tổng hợp và duyệt báo cáo** (T14c), làm slide (T15) |
+| **Phi** | warp, PP1 Canny + Contour, enhance, (tuỳ chọn) Hough | Viết phần kỹ thuật của mình, gửi Huấn |
+| **Huấn** | PP2 Otsu/Adaptive + Morphology + Hull, cảnh báo chất lượng | **Viết báo cáo chính** |
+| **Việt** | dữ liệu, công cụ nhãn, `run_compare`, GUI | **Tổng hợp và duyệt báo cáo**, slide |
 
-**Quy trình báo cáo:** mỗi người viết phần kỹ thuật của mình (29/12) → Huấn ghép và viết báo cáo chính (3/1) → Việt tổng hợp, kiểm số liệu, duyệt và chốt bản nộp (6/1) → Việt làm slide, cả nhóm demo thử (8/1).
+## 6. Hướng dẫn từng người
 
-**Mốc theo tuần:** 29/11 chốt đề tài + khung · 6/12 PP1 + warp + ảnh chụp xong · 13/12 PP2 + công cụ nhãn · 20/12 đánh giá + cảnh báo chất lượng + enhance · 27/12 GUI + dừng tính năng · 3/1 báo cáo · 10/1 đệm.
+Mỗi người có file riêng ở [docs/members/](docs/members/): [phi.md](docs/members/phi.md), [huan.md](docs/members/huan.md), [viet.md](docs/members/viet.md) (phụ trách, cần đọc/học, điều cần nắm để trả lời khi thi). Checklist theo tuần và ngày nằm ở [docs/TASKS.md](docs/TASKS.md).
 
-## 6. Hướng dẫn và việc cụ thể của từng người
-
-Mỗi người có file riêng ở [docs/members/](docs/members/): [phi.md](docs/members/phi.md), [huan.md](docs/members/huan.md), [viet.md](docs/members/viet.md). Tóm tắt:
-
-### Phi — luồng A (nhánh `dev/phi`)
-Phương pháp 1, nắn phẳng, tăng cường ảnh. Không làm tổng hợp báo cáo; chỉ viết phần kỹ thuật của mình.
-- [ ] **T04 (6/12)** `src/snapdocs/detect_canny.py`: Canny → contour → approxPolyDP → 4 góc; test + ảnh minh hoạ
-- [ ] **T05 (6/12)** `src/snapdocs/warp.py`: nắn phẳng bằng `getPerspectiveTransform` + `warpPerspective`; test với góc biết trước
-- [ ] **T10 (20/12)** `src/snapdocs/enhance.py`: cân bằng histogram, CLAHE, Otsu, Adaptive; so sánh trước/sau
-- [ ] **T14a (29/12)** Viết phần kỹ thuật PP1, warp, enhance (đúng với code, số liệu từ `experiments/`), gửi Huấn
-- Đọc/học: slide Ch4 (Canny, contour), Ch3 (histogram); tự học approxPolyDP, perspective, CLAHE
-- Phải giải thích được: vì sao Canny rồi mới contour; chọn ngưỡng Canny thế nào; epsilon của approxPolyDP; ma trận phối cảnh 3×3 từ 4 cặp điểm
-
-### Huấn — luồng B (nhánh `dev/huan`)
-Phương pháp 2, cảnh báo chất lượng ảnh, **viết báo cáo chính**.
-- [ ] **T06 (13/12)** `src/snapdocs/detect_threshold.py`: làm xám → làm mờ → Otsu/Adaptive → closing → contour lớn nhất → convex hull → 4 điểm; test + ảnh minh hoạ
-- [ ] **T09 (20/12)** `src/snapdocs/quality.py`: cảnh báo mờ (phương sai Laplacian), quá xa (tỉ lệ diện tích), quá lệch (góc tứ giác); ngưỡng lấy từ số liệu thật
-- [ ] **T14a (29/12)** Viết phần kỹ thuật PP2 + chất lượng ảnh
-- [ ] **T14b (3/1)** **Báo cáo chính**: xương sống, ghép phần của Phi và Việt, văn phong thống nhất; bản nháp đủ mục
-- Đọc/học: slide Ch2 (threshold, Adaptive, Otsu); tự học morphology, `convexHull`, `Laplacian().var()`
-- Phải giải thích được: Otsu/Adaptive hợp điều kiện nào; closing làm gì với viền đứt; convex hull khác contour thường ở đâu; ngưỡng cảnh báo lấy từ đâu
-
-### Việt — luồng C (nhánh `dev/viet`, chủ repo)
-Dữ liệu, nhãn, đánh giá, giao diện, **tổng hợp và duyệt báo cáo**.
-- [ ] **T03 (6/12)** Chụp và resize ≥ 40 ảnh theo 5 điều kiện (cả nhóm cùng chụp), đặt tên đúng quy ước
-- [ ] **T07 (13/12)** Công cụ đánh dấu 4 góc (click chuột → JSON); gán nhãn toàn bộ ảnh
-- [ ] **T08 (20/12)** `experiments/run_compare.py` + `src/snapdocs/evaluate.py`: bảng tỉ lệ đúng và sai số góc theo (điều kiện × phương pháp), biểu đồ
-- [ ] **T11 (27/12)** `app/`: GUI hai cửa sổ (chọn ảnh, chọn phương pháp, xem kết quả)
-- [ ] **T14a (29/12)** Viết phần dữ liệu, đánh giá, GUI
-- [ ] **T14c (6/1)** **Tổng hợp và duyệt báo cáo**: kiểm mọi số với `experiments/results/`, đối chiếu spec và code, chốt bản nộp
-- [ ] **T15 (8/1)** Làm slide từ báo cáo; cả nhóm demo thử
-- Đọc/học: Tkinter cơ bản; cách tính sai số giữa 4 góc dự đoán và chuẩn
-- Phải giải thích được: chia điều kiện chụp thế nào, vì sao; "đúng" nghĩa là gì (ngưỡng bao nhiêu); kết quả tốt/xấu ở điều kiện nào
+- **Phi** (`dev/phi`): warp, PP1, enhance; không làm tổng hợp báo cáo. Cần nắm: vì sao Canny rồi mới contour, ngưỡng Canny, epsilon của approxPolyDP, ma trận phối cảnh 3×3 từ 4 cặp điểm.
+- **Huấn** (`dev/huan`): PP2, cảnh báo chất lượng, báo cáo chính. Cần nắm: Otsu/Adaptive hợp điều kiện nào, closing làm gì với viền đứt, convex hull khác contour thường ở đâu, ngưỡng cảnh báo lấy từ đâu.
+- **Việt** (`dev/viet`, chủ repo): dữ liệu, nhãn, đánh giá, GUI, duyệt báo cáo, slide. Cần nắm: chia điều kiện chụp thế nào, "đúng" nghĩa là gì (ngưỡng), PP nào tốt/xấu ở điều kiện nào.
 
 ## 7. Agent hỗ trợ (AI)
 
