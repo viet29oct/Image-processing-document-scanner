@@ -30,9 +30,9 @@ Một điểm vào duy nhất: `pipeline.scan(image, method, enhance_mode)` → 
 | `utils` | `resize_long_side`, `to_original`, `to_gray` | thu nhỏ để xử lý, đổi toạ độ về ảnh gốc | — | xong |
 | `methods` | `METHODS`, `LABELS` | tên → hàm `detect` | — | xong |
 | `pipeline` | `scan(...)` → `ScanResult` | ghép detect → warp → enhance + quality | — | xong |
-| `detect_canny` | `detect(img)` | BGR → (4,2) theo ảnh gốc \| None | Phi | khung |
+| `detect_canny` | `detect(img)` | BGR → (4,2) theo ảnh gốc \| None | Phi | xong |
 | `detect_threshold` | `detect(img)` | như trên | Huấn | khung |
-| `warp` | `warp(img, corners)` | → ảnh đã nắn | Phi | khung |
+| `warp` | `warp(img, corners)` | → ảnh đã nắn | Phi | xong |
 | `enhance` | `enhance(img, mode)` | → ảnh xám/nhị phân | Phi | khung |
 | `quality` | `check(img, corners)` | → `list[str]` cảnh báo | Huấn | khung |
 | `evaluate` | `corner_error(pred, truth)` | → px | Việt | xong một phần |

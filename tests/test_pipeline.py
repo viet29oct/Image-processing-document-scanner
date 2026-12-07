@@ -19,13 +19,30 @@ def test_resize_and_back():
 
 
 def test_scan_survives_stub_modules(monkeypatch):
-    """Khi detect có kết quả nhưng warp/enhance/quality chưa làm, scan vẫn trả kết quả và ghi lỗi."""
+    """Khi một bước chưa làm (NotImplementedError), scan vẫn trả kết quả và ghi vào errors."""
     pts = np.array([[90, 10], [10, 10], [10, 80], [90, 80]], np.float32)  # thứ tự lộn
     monkeypatch.setitem(methods.METHODS, "fake", lambda img: pts)
+
+    def _raise_stub(*_args):
+        raise NotImplementedError("stub")
+
+    monkeypatch.setattr(pipeline._warp, "warp", _raise_stub)
     r = pipeline.scan(np.zeros((100, 100, 3), np.uint8), method="fake")
     assert r.found
     assert np.allclose(r.corners[0], [10, 10])  # đã order_points
     assert any(e.startswith("warp") for e in r.errors)
+
+
+def test_scan_runs_real_warp(monkeypatch):
+    """Khi detect trả 4 góc hợp lệ, scan thực hiện warp thật ra đúng kích thước."""
+    pts = np.array([[90, 10], [10, 10], [10, 80], [90, 80]], np.float32)  # thứ tự lộn
+    monkeypatch.setitem(methods.METHODS, "fake", lambda img: pts)
+    img = np.zeros((120, 120, 3), np.uint8)
+    r = pipeline.scan(img, method="fake", enhance_mode=None, check_quality=False)
+    assert r.found
+    assert r.warped is not None
+    assert r.warped.shape == (70, 80, 3)
+    assert r.errors == []
 
 
 def test_scan_not_found(monkeypatch):
