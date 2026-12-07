@@ -39,11 +39,11 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 ## Kế hoạch của Phi (luồng A)
 
 ### Tuần 1 (7/12 → 13/12) — warp, PP1, ảnh
-- [ ] **7/12** Merge PR #3 (thiết kế chung) vào `main`
+- [x] **7/12** Merge PR #3 (thiết kế chung) vào `main`
 - [ ] **8/12** Chụp ≥ 15 ảnh (≥ 3 ảnh mỗi điều kiện), gửi Việt
-- [ ] **8/12** `warp.warp` + test: kích thước đầu ra đúng, góc tổng hợp sai số < 1 px
-- [ ] **10/12** `detect_canny.detect` (Canny → contour → approxPolyDP) + test ảnh tổng hợp; chạy được qua `pipeline.scan`
-- [ ] **11/12** PR warp + PP1 vào `main`, test qua
+- [x] **8/12** `warp.warp` + test: kích thước đầu ra đúng, góc tổng hợp sai số < 1 px
+- [x] **10/12** `detect_canny.detect` (Canny → contour → approxPolyDP) + test ảnh tổng hợp; chạy được qua `pipeline.scan`
+- [x] **11/12** PR warp + PP1 vào `main`, test qua
 - [ ] **12/12** Gán nhãn phần ảnh Việt chia cho mình (~1/3)
 - [ ] **13/12** Chạy PP1 trên ảnh thật: lưu 5 ảnh thành công + 3 thất bại, nhận xét ngắn vào `DECISIONS.md`; push `dev/phi`
 
@@ -147,7 +147,7 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 
 | ID | Việc | Người | Hạn | Trạng thái |
 |---|---|---|---|---|
-| T01 | Cập nhật sheet đăng ký của lớp theo tên đề tài đã chốt | cả nhóm | 29/11 | todo *(chưa kiểm tra sheet)* |
+| T01 | Cập nhật sheet đăng ký của lớp theo tên đề tài đã chốt | cả nhóm | 29/11 | done |
 | T02 | Dựng khung repo, quy trình, nhánh | Phi | 29/11 | done |
-| T17 | Thiết kế chung (`DESIGN.md`, `pipeline.scan`, `methods`, `utils`) | Phi | 3/12 | done (PR #3 chờ merge) |
+| T17 | Thiết kế chung (`DESIGN.md`, `pipeline.scan`, `methods`, `utils`) | Phi | 3/12 | done |
 | T18 | Hỏi GV: hình thức thi, hạn nộp, số trang, thang điểm, có nộp code không | Việt | 13/12 | todo |
