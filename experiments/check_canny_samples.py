@@ -123,6 +123,9 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     """Điểm vào CLI để chạy kiểm tra mẫu và in tóm tắt."""
+    # Console Windows mặc định cp1252 không in được tiếng Việt.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     args = _build_parser().parse_args(argv)
     counts = run_preview(args.input_dir, args.output_dir, method=args.method)
     if counts["total"] == 0:

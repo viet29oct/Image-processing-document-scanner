@@ -3,7 +3,7 @@
 **Nhánh:** `dev/viet` (chủ repo)
 
 ## Phụ trách
-- Chụp và quản lý dữ liệu (9/12), công cụ đánh dấu 4 góc chuẩn (9/12; gán nhãn xong 12/12)
+- Quản lý dữ liệu: nhận ảnh Huấn chụp, resize, đặt tên, commit (16/12), công cụ đánh dấu 4 góc chuẩn (16/12; gán nhãn xong 18/12)
 - Đánh giá và so sánh → `experiments/run_compare.py`, `src/snapdocs/evaluate.py` (15–21/12)
 - GUI hai cửa sổ → `app/` (23/12)
 - Viết phần dữ liệu, đánh giá, GUI trong báo cáo (gửi Huấn trước **26/12**)

@@ -9,7 +9,7 @@ Hạn là **23:59 của ngày ghi**. Phân công là **đề xuất**, nhóm duy
 | Người | Luồng | Code | Báo cáo |
 |---|---|---|---|
 | **Phi** | A | warp, PP1 (Canny + Contour), enhance, Hough (tuỳ chọn) | Viết phần kỹ thuật của mình, gửi Huấn |
-| **Huấn** | B | PP2 (Otsu/Adaptive + Morphology + Hull), cảnh báo chất lượng | **Viết báo cáo chính** (chủ biên) |
+| **Huấn** | B | Chụp toàn bộ ảnh, PP2 (Otsu/Adaptive + Morphology + Hull), cảnh báo chất lượng | **Viết báo cáo chính** (chủ biên) |
 | **Việt** | C | dữ liệu, công cụ nhãn, `run_compare`, GUI | **Tổng hợp và duyệt báo cáo**, chốt bản nộp, làm slide |
 
 **Quyền merge:** chỉ Phi và Việt, được tự merge PR của mình. Huấn tạo commit và PR; PR của Huấn do Phi hoặc Việt xem nhanh rồi merge.
@@ -40,11 +40,10 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 
 ### Tuần 1 (7/12 → 13/12) — warp, PP1, ảnh
 - [x] **7/12** Merge PR #3 (thiết kế chung) vào `main`
-- [ ] **8/12** Chụp ≥ 15 ảnh (≥ 3 ảnh mỗi điều kiện), gửi Việt
 - [x] **8/12** `warp.warp` + test: kích thước đầu ra đúng, góc tổng hợp sai số < 1 px
 - [x] **10/12** `detect_canny.detect` (Canny → contour → approxPolyDP) + test ảnh tổng hợp; chạy được qua `pipeline.scan`
 - [x] **11/12** PR warp + PP1 vào `main`, test qua
-- [ ] **12/12** Gán nhãn phần ảnh Việt chia cho mình (~1/3)
+- [ ] **18/12** Gán nhãn phần ảnh Việt chia cho mình (~1/3)
 - [ ] **13/12** Chạy PP1 trên ảnh thật: lưu 5 ảnh thành công + 3 thất bại, nhận xét ngắn vào `DECISIONS.md`; push `dev/phi`
 
 ### Tuần 2 (14/12 → 20/12) — enhance, chỉnh PP1
@@ -78,9 +77,9 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 
 ### Tuần 1 (7/12 → 13/12) — PP2, ảnh
 - [ ] **7/12** `git merge origin/main` vào `dev/huan`, đổi remote sang tên repo mới, đọc `docs/DESIGN.md`; **push** (commit đầu tiên)
-- [ ] **8/12** Chụp ≥ 15 ảnh (≥ 3 ảnh mỗi điều kiện), gửi Việt
+- [ ] **15/12** Chụp **toàn bộ** bộ ảnh: ≥ 40 ảnh, đủ 5 điều kiện, mỗi điều kiện ≥ 8; che thông tin cá nhân; gửi Việt
 - [ ] **11/12** `detect_threshold.detect` (Otsu/Adaptive → closing → convex hull → 4 điểm) + test ảnh tổng hợp; chạy được qua `pipeline.scan`; mở PR
-- [ ] **12/12** Gán nhãn phần ảnh Việt chia cho mình (~1/3)
+- [ ] **18/12** Gán nhãn phần ảnh Việt chia cho mình (~1/3)
 - [ ] **13/12** Chạy PP2 trên ảnh thật: lưu 5 ảnh thành công + 3 thất bại, nhận xét vào `DECISIONS.md`; bảng nháp độ mờ (phương sai Laplacian) cho ≥ 10 ảnh rõ/mờ; push `dev/huan`
 
 ### Tuần 2 (14/12 → 20/12) — chất lượng, khung báo cáo
@@ -111,10 +110,9 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 
 ### Tuần 1 (7/12 → 13/12) — dữ liệu, nhãn
 - [ ] **7/12** `git merge origin/main` vào `dev/viet`, đổi remote sang tên repo mới, đọc `docs/DESIGN.md`; **push**
-- [ ] **8/12** Chụp ≥ 15 ảnh (≥ 3 ảnh mỗi điều kiện)
-- [ ] **9/12** Gom ảnh cả nhóm, resize ≤ 1600 px, đặt tên `<điều-kiện>_<NNN>.jpg`, commit vào `data/raw/` (≥ 40 ảnh, mỗi điều kiện ≥ 8); chia ảnh để gán nhãn làm 3 phần
-- [ ] **9/12** `experiments/annotate.py` (click 4 góc → JSON, hoàn tác, bỏ qua; xem `DESIGN.md` mục 4); chạy được trên ≥ 3 ảnh
-- [ ] **12/12** Gán nhãn phần của mình; kiểm tra **mọi ảnh có JSON** trong `data/annotations/`
+- [ ] **16/12** Nhận ảnh từ Huấn, resize ≤ 1600 px, đặt tên `<điều-kiện>_<NNN>.jpg`, commit vào `data/raw/` (≥ 40 ảnh, mỗi điều kiện ≥ 8); chia ảnh để gán nhãn làm 3 phần
+- [ ] **16/12** `experiments/annotate.py` (click 4 góc → JSON, hoàn tác, bỏ qua; xem `DESIGN.md` mục 4); chạy được trên ≥ 3 ảnh
+- [ ] **18/12** Gán nhãn phần của mình; kiểm tra **mọi ảnh có JSON** trong `data/annotations/`
 - [ ] **13/12** Gửi câu hỏi cho GV (T18: hình thức thi, hạn nộp, số trang, thang điểm); push `dev/viet`
 
 ### Tuần 2 (14/12 → 20/12) — đánh giá

@@ -156,7 +156,7 @@ Kế hoạch **theo người × tuần × ngày, kèm checklist**: [docs/TASKS.m
 | Người | Công việc chính (code) | Vai trò báo cáo |
 |---|---|---|
 | **Phi** | warp, PP1 Canny + Contour, enhance, (tuỳ chọn) Hough | Viết phần kỹ thuật của mình, gửi Huấn |
-| **Huấn** | PP2 Otsu/Adaptive + Morphology + Hull, cảnh báo chất lượng | **Viết báo cáo chính** |
+| **Huấn** | Chụp toàn bộ ảnh, PP2 Otsu/Adaptive + Morphology + Hull, cảnh báo chất lượng | **Viết báo cáo chính** |
 | **Việt** | dữ liệu, công cụ nhãn, `run_compare`, GUI | **Tổng hợp và duyệt báo cáo**, slide |
 
 ## 6. Hướng dẫn từng người

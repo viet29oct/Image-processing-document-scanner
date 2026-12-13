@@ -3,6 +3,7 @@
 **Nhánh:** `dev/huan`
 
 ## Phụ trách
+- **Chụp toàn bộ bộ ảnh** (≥ 40 ảnh, 5 điều kiện, mỗi điều kiện ≥ 8), gửi Việt trước **15/12**; che thông tin cá nhân
 - Phương pháp 2: Otsu/Adaptive threshold + Morphology + Convex Hull → `src/snapdocs/detect_threshold.py` (11/12)
 - Cảnh báo chất lượng ảnh (mờ, quá xa, lệch) → `src/snapdocs/quality.py` (19/12)
 - **Viết báo cáo chính (bản nháp đầy đủ 30/12, bản cuối 3/1):** dựng xương sống báo cáo, ghép phần kỹ thuật của Phi và Việt (nhận trước 26/12), thống nhất văn phong; tự viết phần PP2 và chất lượng ảnh. Dùng agent `report-writer`, chỉ trích số liệu từ `experiments/results/`
