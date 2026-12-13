@@ -128,7 +128,7 @@ def test_cli_direct_execution_smoke(tmp_path: Path) -> None:
         ],
         cwd=str(REPO_ROOT),
         capture_output=True,
-        text=True,
+        encoding="utf-8",
         check=True,
     )
     assert proc.returncode == 0
