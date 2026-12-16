@@ -35,7 +35,7 @@ Một điểm vào duy nhất: `pipeline.scan(image, method, enhance_mode)` → 
 | `warp` | `warp(img, corners)` | → ảnh đã nắn | Phi | xong |
 | `enhance` | `enhance(img, mode)` | → ảnh xám/nhị phân | Phi | khung |
 | `quality` | `check(img, corners)` | → `list[str]` cảnh báo | Huấn | khung |
-| `evaluate` | `corner_error(pred, truth)` | → px | Việt | xong một phần |
+| `evaluate` | `corner_error`, `match_error`, `tolerance_px` | → px | Việt | xong |
 
 `ScanResult`: `method`, `corners`, `warped`, `enhanced`, `warnings`, `errors`, `found`. Bước nào chưa làm hoặc lỗi thì ghi vào `errors` và chạy tiếp, nên GUI và thí nghiệm dựng được ngay khi các module còn rỗng.
 
@@ -63,8 +63,8 @@ Trả về danh sách chuỗi ngắn để GUI hiển thị, ví dụ `"Ảnh m�
 
 1. Duyệt `data/raw/*.jpg`; điều kiện lấy từ tiền tố tên file.
 2. Đọc nhãn `data/annotations/<tên>.json`; ảnh thiếu nhãn thì bỏ và đếm.
-3. Với mỗi phương pháp trong `METHODS`: `scan(img, m, enhance_mode=None, check_quality=False)`; tính `corner_error`; đúng khi ≤ `CORRECT_TOL_RATIO × đường chéo`.
-4. Ghi `results/per_image.csv` (cột như CONVENTIONS mục 5), `results/summary.csv` (điều kiện × phương pháp: số ảnh, tỉ lệ đúng, sai số TB), biểu đồ cột `results/accuracy_by_condition.png`.
+3. Với mỗi phương pháp trong `METHODS`: `scan(img, m, enhance_mode=None, check_quality=False)`; tính `match_error` (ghép cặp góc cho sai số nhỏ nhất, vì ảnh xoay gần 45° có thể lệch thứ tự TL/TR/BR/BL giữa nhãn và dự đoán); đúng khi ≤ `tolerance_px` = `CORRECT_TOL_RATIO × đường chéo`. Phương pháp còn là khung (`NotImplementedError`) thì bỏ qua và in ra.
+4. Ghi `results/per_image.csv` (cột như CONVENTIONS mục 5), `results/summary.csv` (điều kiện × phương pháp, thêm dòng `tat-ca`: số ảnh, số tìm thấy, tỉ lệ đúng, sai số TB, thời gian TB), biểu đồ cột `results/accuracy_by_condition.png`.
 5. Ảnh thất bại: vẽ góc dự đoán (đỏ) và góc chuẩn (xanh) lưu vào `failures/`.
 
 ## 4. Công cụ gán nhãn (`experiments/annotate.py`, Việt)
