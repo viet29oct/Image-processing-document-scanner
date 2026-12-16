@@ -44,12 +44,12 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 - [x] **10/12** `detect_canny.detect` (Canny → contour → approxPolyDP) + test ảnh tổng hợp; chạy được qua `pipeline.scan`
 - [x] **11/12** PR warp + PP1 vào `main`, test qua
 - [ ] **18/12** Gán nhãn phần ảnh Việt chia cho mình (~1/3)
-- [ ] **13/12** Chạy PP1 trên ảnh thật: lưu 5 ảnh thành công + 3 thất bại, nhận xét ngắn vào `DECISIONS.md`; push `dev/phi`
+- [x] **13/12** Chạy PP1 trên ảnh thật: lưu 5 ảnh thành công + 3 thất bại, nhận xét ngắn vào `DECISIONS.md`; push `dev/phi`
 
 ### Tuần 2 (14/12 → 20/12) — enhance, chỉnh PP1
 - [x] **16/12** `enhance.enhance` (equalize, CLAHE, Otsu, Adaptive) + test
 - [x] **17/12** Script so sánh trước/sau trên ≥ 5 ảnh → `experiments/results/enhance_*.png`
-- [ ] **18/12** Chỉnh tham số PP1 dựa trên kết quả `run_compare` (ghi lý do vào `DECISIONS.md`)
+- [x] **18/12** Chỉnh tham số PP1 dựa trên kết quả `run_compare` (ghi lý do vào `DECISIONS.md`)
 - [ ] **19/12** Cùng nhóm quyết định có làm Hough không (ghi `DECISIONS.md`)
 - [ ] **20/12** Chốt PP1 + enhance, merge `main`; push `dev/phi`
 
