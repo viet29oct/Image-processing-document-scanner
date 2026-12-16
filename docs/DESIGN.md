@@ -33,7 +33,7 @@ Một điểm vào duy nhất: `pipeline.scan(image, method, enhance_mode)` → 
 | `detect_canny` | `detect(img)` | BGR → (4,2) theo ảnh gốc \| None | Phi | xong |
 | `detect_threshold` | `detect(img)` | như trên | Huấn | khung |
 | `warp` | `warp(img, corners)` | → ảnh đã nắn | Phi | xong |
-| `enhance` | `enhance(img, mode)` | → ảnh xám/nhị phân | Phi | khung |
+| `enhance` | `enhance(img, mode)` | → ảnh xám/nhị phân | Phi | xong |
 | `quality` | `check(img, corners)` | → `list[str]` cảnh báo | Huấn | khung |
 | `evaluate` | `corner_error`, `match_error`, `tolerance_px` | → px | Việt | xong |
 

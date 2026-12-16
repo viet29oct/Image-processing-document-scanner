@@ -39,6 +39,7 @@ Tất cả phương pháp phải dùng chung cùng điều kiện đầu vào đ
 | `MIN_AREA_RATIO` | 0.20 | Contour tài liệu phải chiếm ≥ 20% diện tích ảnh |
 | `MORPH_KERNEL` | ellipse 5×5, 2 lần closing | Phương pháp 2 |
 | `ADAPTIVE_BLOCK / C` | 35 / 10 | Adaptive threshold (block lẻ) |
+| `CLAHE_CLIP / GRID` | 2.0 / (8, 8) | CLAHE khi tăng cường ảnh sau scan |
 | `CORRECT_TOL_RATIO` | 0.02 | Một kết quả "đúng" khi sai số góc trung bình ≤ 2% độ dài đường chéo ảnh |
 | `RANDOM_SEED` | 42 | Mọi chỗ có ngẫu nhiên |
 
