@@ -72,7 +72,8 @@ Trả về danh sách chuỗi ngắn để GUI hiển thị, ví dụ `"Ảnh m�
 - Mở lần lượt ảnh chưa có nhãn trong `data/raw/` bằng `cv2.imshow` (hoặc Tkinter).
 - Click trái 4 góc; `z` hoàn tác điểm cuối; `Enter`/`s` lưu khi đủ 4 điểm (tự `order_points`); `n` bỏ qua; `q` thoát.
 - Lưu `data/annotations/<tên>.json` = `{"corners": [[x,y]×4]}` theo toạ độ ảnh trong `data/raw/`.
-- Có thể dùng `pipeline.scan` để gợi ý sẵn 4 góc rồi chỉ chỉnh lại cho nhanh.
+- Gợi ý sẵn 4 góc bằng `pipeline.scan` (mặc định PP1, đổi bằng `--suggest`, tắt bằng `--no-suggest`); bấm gần một điểm rồi kéo để chỉnh. `r` xoá hết điểm.
+- Chia việc gán nhãn: `--part k/3` lấy ảnh thứ k, k+3, k+6, … nên mỗi người có đủ các điều kiện. `--redo <tên-ảnh>` mở lại ảnh đã có nhãn để sửa.
 
 ## 5. Giao diện (`app/main.py`, Việt)
 
