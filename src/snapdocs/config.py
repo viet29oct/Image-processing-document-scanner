@@ -16,6 +16,7 @@ BLUR_KSIZE = (5, 5)
 CANNY_LOW, CANNY_HIGH = 10, 40
 CANNY_BLUR_KSIZE = (9, 9)     # riêng cho PP1: làm mờ mạnh hơn để bớt vân bàn, chữ
 CANNY_DILATE_KSIZE = 5        # ellipse; nối mép giấy bị đứt trước khi tìm contour
+QUAD_MIN_ANGLE, QUAD_MAX_ANGLE = 45, 135   # độ; PP1 loại tứ giác méo quá
 APPROX_EPS_RATIO = 0.02       # epsilon = ratio * chu vi contour
 MIN_AREA_RATIO = 0.20         # contour tài liệu chiếm >= 20% diện tích ảnh
 MORPH_KERNEL = (5, 5)         # ellipse

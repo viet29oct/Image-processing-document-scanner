@@ -1,7 +1,7 @@
 condition,method,n_images,n_found,n_correct,accuracy_pct,mean_error_px,mean_time_ms
-nen-don-gian,canny,3,3,2,66.7,101.68,12.2
-nen-phuc-tap,canny,1,0,0,0.0,,14.1
-thieu-sang,canny,1,1,1,100.0,8.02,12.1
-nghieng-manh,canny,3,2,1,33.3,80.67,13.6
-che-goc,canny,3,1,0,0.0,351.04,26.7
-tat-ca,canny,11,7,4,36.4,117.92,16.7
+nen-don-gian,canny,3,3,3,100.0,16.84,16.1
+nen-phuc-tap,canny,1,0,0,0.0,,12.4
+thieu-sang,canny,1,1,1,100.0,8.02,11.2
+nghieng-manh,canny,3,2,1,33.3,80.67,14.8
+che-goc,canny,3,1,0,0.0,351.04,23.5
+tat-ca,canny,11,7,5,45.5,81.56,17.0
