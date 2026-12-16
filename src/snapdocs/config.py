@@ -19,5 +19,6 @@ MIN_AREA_RATIO = 0.20         # contour tài liệu chiếm >= 20% diện tích 
 MORPH_KERNEL = (5, 5)         # ellipse
 MORPH_CLOSE_ITER = 2
 ADAPTIVE_BLOCK, ADAPTIVE_C = 35, 10
+CLAHE_CLIP, CLAHE_GRID = 2.0, (8, 8)   # giới hạn tương phản, số ô (ngang, dọc)
 
 CORRECT_TOL_RATIO = 0.02      # đúng khi sai số góc TB <= 2% độ dài đường chéo ảnh
