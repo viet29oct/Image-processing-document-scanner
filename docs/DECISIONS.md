@@ -18,3 +18,6 @@ Mỗi quyết định 3–4 dòng, thêm vào cuối. Mẫu: **ngày — quyết
 **2026-12-16 — Nhãn góc 8 ảnh đầu do AI đặt bằng cách phóng to từng góc** · chưa có người rà lại · rà bằng `python experiments/annotate.py --redo <tên ảnh>`.
 
 **2026-12-16 — Enhance trên ảnh thiếu sáng: Otsu làm đen nửa trang, Adaptive giữ đọc được** · xem `experiments/results/enhance_thieu-sang_001.png`.
+
+**2026-12-16 — Thêm 3 ảnh mới (nghieng-manh_004, _005, che-goc_003): PP1 đúng 0/3** · đây là ảnh không dùng khi chỉnh tham số, cho thấy 4/8 trước đó là lạc quan · tổng hiện tại 4/11 (36,4
+**2026-12-16 — Thêm 3 ảnh mới (nghieng-manh_004, _005, che-goc_003): PP1 đúng 0/3** · đây là ảnh không dùng khi chỉnh tham số, cho thấy 4/8 trước đó là lạc quan · tổng hiện tại 4/11 (36,4%); chỉnh lại PP1 khi đủ ảnh.
