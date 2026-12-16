@@ -57,7 +57,7 @@ Ngưỡng cảnh báo chất lượng (mờ, quá xa, lệch) **không đặt tr
 - Một ảnh chưa có nhãn thì bỏ khỏi thống kê và nêu số ảnh bị bỏ.
 - `detect` trả `None` được tính là **thất bại** (không bỏ khỏi mẫu).
 - Báo cáo mỗi (phương pháp × điều kiện): số ảnh, tỉ lệ đúng, sai số góc trung bình (px, chỉ tính trên ảnh có kết quả).
-- Kết quả ghi vào `experiments/results/` dạng CSV có các cột: `image, condition, method, found, error_px, correct`.
+- Kết quả ghi vào `experiments/results/` dạng CSV có các cột: `image, condition, method, found, error_px, correct, time_ms` (`time_ms`: thời gian `scan`, để so tốc độ).
 - Mọi số trong báo cáo phải sinh từ `experiments/run_compare.py`, không nhập tay.
 
 ## 6. Code
