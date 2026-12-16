@@ -116,7 +116,7 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 - [ ] **13/12** Gửi câu hỏi cho GV (T18: hình thức thi, hạn nộp, số trang, thang điểm); push `dev/viet`
 
 ### Tuần 2 (14/12 → 20/12) — đánh giá
-- [ ] **15/12** `experiments/run_compare.py` chạy được với danh sách `METHODS` hiện có (đọc ảnh + nhãn, ghi `per_image.csv`)
+- [x] **15/12** `experiments/run_compare.py` chạy được với danh sách `METHODS` hiện có (đọc ảnh + nhãn, ghi `per_image.csv`)
 - [ ] **17/12** `run_compare` chạy end-to-end PP1 + PP2: `summary.csv` (điều kiện × phương pháp)
 - [ ] **18/12** Biểu đồ `accuracy_by_condition.png`; ảnh thất bại vào `experiments/failures/`; báo Phi, Huấn kết quả để chỉnh tham số
 - [ ] **20/12** `results/` bản v1, merge `main`; push `dev/viet`
