@@ -48,7 +48,7 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 
 ### Tuần 2 (14/12 → 20/12) — enhance, chỉnh PP1
 - [x] **16/12** `enhance.enhance` (equalize, CLAHE, Otsu, Adaptive) + test
-- [ ] **17/12** Script so sánh trước/sau trên ≥ 5 ảnh → `experiments/results/enhance_*.png`
+- [x] **17/12** Script so sánh trước/sau trên ≥ 5 ảnh → `experiments/results/enhance_*.png`
 - [ ] **18/12** Chỉnh tham số PP1 dựa trên kết quả `run_compare` (ghi lý do vào `DECISIONS.md`)
 - [ ] **19/12** Cùng nhóm quyết định có làm Hough không (ghi `DECISIONS.md`)
 - [ ] **20/12** Chốt PP1 + enhance, merge `main`; push `dev/phi`

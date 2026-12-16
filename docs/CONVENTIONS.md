@@ -34,7 +34,9 @@ Tất cả phương pháp phải dùng chung cùng điều kiện đầu vào đ
 |---|---|---|
 | `WORK_LONG_SIDE` | 800 px | Thu nhỏ cạnh dài về 800 trước khi detect, rồi nhân toạ độ về lại ảnh gốc |
 | `BLUR_KSIZE` | (5, 5) | Gaussian trước Canny/threshold |
-| `CANNY_LOW/HIGH` | 50 / 150 | Phương pháp 1; có thể thử ngưỡng tự động theo trung vị, ghi vào báo cáo |
+| `CANNY_LOW/HIGH` | 10 / 40 | Phương pháp 1; chỉnh ngày 16/12 trên 8 ảnh thật (DECISIONS.md) |
+| `CANNY_BLUR_KSIZE` | (9, 9) | Gaussian trước Canny (riêng PP1; `BLUR_KSIZE` cho phương pháp khác) |
+| `CANNY_DILATE_KSIZE` | 5 | Giãn mép (ellipse), sau đó lấy bao lồi của contour |
 | `APPROX_EPS_RATIO` | 0.02 | `epsilon = 0.02 × chu vi contour` cho `approxPolyDP` |
 | `MIN_AREA_RATIO` | 0.20 | Contour tài liệu phải chiếm ≥ 20% diện tích ảnh |
 | `MORPH_KERNEL` | ellipse 5×5, 2 lần closing | Phương pháp 2 |

@@ -13,7 +13,9 @@ MAX_STORED_LONG_SIDE = 1600   # px, ảnh lưu trong data/raw
 
 WORK_LONG_SIDE = 800          # px, thu nhỏ trước khi detect rồi nhân toạ độ về ảnh gốc
 BLUR_KSIZE = (5, 5)
-CANNY_LOW, CANNY_HIGH = 50, 150
+CANNY_LOW, CANNY_HIGH = 10, 40
+CANNY_BLUR_KSIZE = (9, 9)     # riêng cho PP1: làm mờ mạnh hơn để bớt vân bàn, chữ
+CANNY_DILATE_KSIZE = 5        # ellipse; nối mép giấy bị đứt trước khi tìm contour
 APPROX_EPS_RATIO = 0.02       # epsilon = ratio * chu vi contour
 MIN_AREA_RATIO = 0.20         # contour tài liệu chiếm >= 20% diện tích ảnh
 MORPH_KERNEL = (5, 5)         # ellipse

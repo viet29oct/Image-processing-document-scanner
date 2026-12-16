@@ -9,3 +9,12 @@ Mỗi quyết định 3–4 dòng, thêm vào cuối. Mẫu: **ngày — quyết
 **2026-11-23 — Thông số khởi điểm và tiêu chí "đúng" (sai số góc ≤ 2% đường chéo)** · giá trị khởi điểm, chưa kiểm chứng trên dữ liệu · xem `docs/CONVENTIONS.md` mục 3; chỉnh sau khi có bộ ảnh và ghi lý do tại đây.
 
 **2026-12-16 — PP1 trên 10 ảnh thật đầu tiên: tìm được 0/10** · mép giấy có trong ảnh Canny nhưng đứt đoạn, contour không khép kín nên diện tích gần 0, bị loại bởi `MIN_AREA_RATIO` · thử nhanh dilate/closing + convex hull vẫn khoanh sai nhiều ảnh, chưa sửa code; chỉnh sau khi có nhãn góc (18/12).
+
+**2026-12-16 — Chỉnh PP1: blur 9×9, Canny 10/40, giãn mép 5 px, bao lồi contour** · dò lưới trên 8 ảnh có nhãn, từ 0/8 lên 4/8 đúng (50%) · chọn và đo trên cùng 8 ảnh nên số này lạc quan, phải đo lại khi đủ 40 ảnh.
+· Đúng: nen-don-gian_001, _003, thieu-sang_001, nghieng-manh_003. Sai: che-goc (2), nen-phuc-tap (1), nen-don-gian_002 (bắt vào đường ron sàn).
+
+**2026-12-16 — `order_points` xử lý tài liệu xoay gần 45°** · cách cũ trả 2 góc trùng nhau (gặp thật ở nghieng-manh_003) · khi trùng thì sắp theo góc quanh tâm (logic của `order_corners` trong annotate.py).
+
+**2026-12-16 — Nhãn góc 8 ảnh đầu do AI đặt bằng cách phóng to từng góc** · chưa có người rà lại · rà bằng `python experiments/annotate.py --redo <tên ảnh>`.
+
+**2026-12-16 — Enhance trên ảnh thiếu sáng: Otsu làm đen nửa trang, Adaptive giữ đọc được** · xem `experiments/results/enhance_thieu-sang_001.png`.

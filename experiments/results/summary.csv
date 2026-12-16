@@ -1,0 +1,7 @@
+condition,method,n_images,n_found,n_correct,accuracy_pct,mean_error_px,mean_time_ms
+nen-don-gian,canny,3,3,2,66.7,101.68,26.6
+nen-phuc-tap,canny,1,0,0,0.0,,24.2
+thieu-sang,canny,1,1,1,100.0,8.02,33.0
+nghieng-manh,canny,1,1,1,100.0,5.56,26.3
+che-goc,canny,2,1,0,0.0,351.04,27.2
+tat-ca,canny,8,6,4,50.0,111.61,27.2

@@ -3,7 +3,8 @@ import cv2
 import numpy as np
 
 from . import order_points
-from .config import APPROX_EPS_RATIO, BLUR_KSIZE, CANNY_HIGH, CANNY_LOW, MIN_AREA_RATIO
+from .config import (APPROX_EPS_RATIO, CANNY_BLUR_KSIZE, CANNY_DILATE_KSIZE, CANNY_HIGH,
+                     CANNY_LOW, MIN_AREA_RATIO)
 from .utils import resize_long_side, to_gray, to_original
 
 
@@ -15,11 +16,14 @@ def detect(image: np.ndarray) -> np.ndarray | None:
     small, scale = resize_long_side(image)
     gray = to_gray(small)
 
-    blurred = cv2.GaussianBlur(gray, BLUR_KSIZE, 0)
+    blurred = cv2.GaussianBlur(gray, CANNY_BLUR_KSIZE, 0)
     edges = cv2.Canny(blurred, CANNY_LOW, CANNY_HIGH)
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (CANNY_DILATE_KSIZE, CANNY_DILATE_KSIZE))
+    edges = cv2.dilate(edges, kernel)
 
     contours, _ = cv2.findContours(edges, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
-    contours = sorted(contours, key=cv2.contourArea, reverse=True)
+    # Bao lồi: mép giấy còn hở vẫn cho ra một vùng kín.
+    contours = sorted((cv2.convexHull(c) for c in contours), key=cv2.contourArea, reverse=True)
 
     min_area = MIN_AREA_RATIO * (small.shape[0] * small.shape[1])
     for contour in contours:
