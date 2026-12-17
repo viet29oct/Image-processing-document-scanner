@@ -59,7 +59,7 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 - [ ] **23/12** Mọi code của Phi đã vào `main` (dừng tính năng)
 - [ ] **25/12** Viết phần kỹ thuật PP1, warp, enhance (Hough nếu có) vào `report/sections/phi.md`: mô tả đúng với code, hình/bảng từ `experiments/results/`, đánh dấu phần ngoài slide
 - [ ] **26/12** Gửi Huấn
-- [ ] **27/12** Push `dev/phi`; kiểm tra README mục "Bắt đầu nhanh" chạy được từ clone mới
+- [ ] **27/12** Push `dev/phi`; kiểm tra README mục "Bắt đầu nhanh" chạy được từ clone mới (đã thử 17/12 trên clone sạch: cài, 63 test, `run_compare` đều chạy; thử lại 27/12)
 
 ### Tuần 4 (28/12 → 3/1) — rà soát
 - [ ] **30/12** Đọc bản nháp báo cáo, sửa chỗ sai liên quan phần mình (gửi Huấn)
