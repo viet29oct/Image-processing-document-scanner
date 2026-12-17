@@ -5,6 +5,7 @@ Ngưỡng ở config.py, đo từ ảnh thật (docs/DECISIONS.md).
 import cv2
 import numpy as np
 
+from . import order_points
 from .config import BLUR_VAR_MIN, DOC_AREA_MIN, EDGE_MARGIN, SKEW_RATIO_MIN
 from .utils import resize_long_side, to_gray
 
@@ -13,10 +14,13 @@ def _sharpness(image: np.ndarray, corners: np.ndarray | None) -> float:
     """Phương sai Laplacian trong vùng tài liệu, ảnh thu về cạnh dài 800 để không phụ thuộc độ phân giải."""
     small, scale = resize_long_side(image)
     gray = to_gray(small)
+    h, w = gray.shape[:2]
     if corners is not None:
-        pts = np.asarray(corners, np.float32) / scale
-        x0, y0 = np.clip(pts.min(0), 0, None).astype(int)
-        x1, y1 = pts.max(0).astype(int)
+        pts = np.asarray(corners, np.float32).reshape(-1, 2) / scale
+        x0 = int(np.clip(pts[:, 0].min(), 0, w))
+        y0 = int(np.clip(pts[:, 1].min(), 0, h))
+        x1 = int(np.clip(pts[:, 0].max(), 0, w))
+        y1 = int(np.clip(pts[:, 1].max(), 0, h))
         if x1 - x0 > 8 and y1 - y0 > 8:
             gray = gray[y0:y1, x0:x1]
     return float(cv2.Laplacian(gray, cv2.CV_64F).var())
@@ -36,13 +40,17 @@ def check(image: np.ndarray, corners: np.ndarray | None) -> list[str]:
         warnings.append("Không tìm thấy 4 góc, thử phương pháp khác hoặc chụp lại trên nền tương phản")
         return warnings
 
-    pts = np.asarray(corners, np.float32).reshape(4, 2)
+    pts = order_points(np.asarray(corners, np.float32).reshape(4, 2))
     if cv2.contourArea(pts) / (h * w) < DOC_AREA_MIN:
         warnings.append("Tài liệu quá nhỏ trong khung, hãy lại gần hơn")
 
     edges = [float(np.linalg.norm(pts[i] - pts[(i + 1) % 4])) for i in range(4)]
-    ratio = min(min(edges[0], edges[2]) / max(edges[0], edges[2]),
-                min(edges[1], edges[3]) / max(edges[1], edges[3]))
+    max_h = max(edges[0], edges[2])
+    max_v = max(edges[1], edges[3])
+    ratio = min(
+        min(edges[0], edges[2]) / max_h if max_h > 0 else 0.0,
+        min(edges[1], edges[3]) / max_v if max_v > 0 else 0.0,
+    )
     if ratio < SKEW_RATIO_MIN:
         warnings.append("Chụp quá nghiêng, hãy chụp thẳng góc hơn")
 
