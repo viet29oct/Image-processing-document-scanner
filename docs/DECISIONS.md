@@ -25,3 +25,8 @@ Mỗi quyết định 3–4 dòng, thêm vào cuối. Mẫu: **ngày — quyết
 **2026-12-16 — PP1 chọn tứ giác theo độ trùng mép, không lấy cái lớn nhất** · điểm = (tỉ lệ cạnh nằm trên mép) × căn(tỉ lệ diện tích), loại góc ngoài 45–135° · trên 11 ảnh từ 4 lên 5 đúng (45,5%), chọn và đo trên cùng bộ ảnh.
 · Đúng: nen-don-gian_001–003, nghieng-manh_003, thieu-sang_001 (`experiments/results/pp1_ok_*.jpg`). Sai: che-goc (cả 3), nen-phuc-tap_001, nghieng-manh_004–005 (`experiments/failures/`).
 · Nguyên nhân thường gặp: mép giấy trùng màu nền hoặc bị vật che nên đứt, không còn đủ 4 đỉnh.
+
+**2026-12-17 — Phi làm thay các phần trễ: PP2, quality, GUI, xương sống báo cáo** · Huấn (PP2, quality) và Việt (GUI) cần đọc, chạy và tự giải thích được; sửa lại theo ý mình nếu muốn.
+· PP2: Adaptive (block 101, C −10) + closing 5×5 + bao lồi + approxPolyDP tăng dần epsilon. Quét lưới trên 11 ảnh: Adaptive tốt nhất 5/11, Otsu 4/11, gộp hai 4/11, nên giữ Adaptive là `threshold`, Otsu là `threshold_otsu`. PP2 đúng ở ảnh nghiêng (nghieng-manh_004, _005) mà PP1 sai; PP1 đúng nen-don-gian_001 và nghieng-manh_003 mà PP2 sai. Cũng chọn và đo trên cùng bộ ảnh nên lạc quan.
+· Quality: ngưỡng đo trên 11 ảnh. Độ nét: ảnh nét 668–2971, làm mờ Gaussian σ=2 ≤ 87 → ngưỡng 300 (chưa có ảnh mờ thật, cần Huấn chụp 2–3 ảnh mờ để kiểm). Diện tích nhỏ nhất 26% → 20%. Tỉ lệ cạnh đối: ảnh nghiêng mạnh 0.62–0.66, còn lại ≥ 0.86 → 0.75. nghieng-manh_003 (0.89) không bị cảnh báo nghiêng.
+· GUI: Tkinter thuần, ảnh qua PNG base64 (không cần Pillow); danh sách phương pháp lấy từ `methods.LABELS`.

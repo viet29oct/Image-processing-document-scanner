@@ -78,14 +78,14 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 ### Tuần 1 (7/12 → 13/12) — PP2, ảnh
 - [ ] **7/12** `git merge origin/main` vào `dev/huan`, đổi remote sang tên repo mới, đọc `docs/DESIGN.md`; **push** (commit đầu tiên)
 - [ ] **15/12** Chụp **toàn bộ** bộ ảnh: ≥ 40 ảnh, đủ 5 điều kiện, mỗi điều kiện ≥ 8; che thông tin cá nhân; gửi Việt
-- [ ] **11/12** `detect_threshold.detect` (Otsu/Adaptive → closing → convex hull → 4 điểm) + test ảnh tổng hợp; chạy được qua `pipeline.scan`; mở PR
+- [x] **11/12** `detect_threshold.detect` (Otsu/Adaptive → closing → convex hull → 4 điểm) + test ảnh tổng hợp; chạy được qua `pipeline.scan`; mở PR
 - [ ] **18/12** Gán nhãn phần ảnh Việt chia cho mình (~1/3)
 - [ ] **13/12** Chạy PP2 trên ảnh thật: lưu 5 ảnh thành công + 3 thất bại, nhận xét vào `DECISIONS.md`; bảng nháp độ mờ (phương sai Laplacian) cho ≥ 10 ảnh rõ/mờ; push `dev/huan`
 
 ### Tuần 2 (14/12 → 20/12) — chất lượng, khung báo cáo
 - [ ] **18/12** Chỉnh tham số PP2 dựa trên `run_compare` (ghi lý do vào `DECISIONS.md`)
-- [ ] **19/12** `quality.check` (mờ, quá xa, nghiêng) + test; ngưỡng lấy từ phân bố trên ảnh thật, ghi vào `DECISIONS.md`; mở PR
-- [ ] **20/12** Dựng xương sống báo cáo `report/report.md` theo dàn ý `DESIGN.md` mục 6 (tiêu đề từng chương, ghi chú nguồn); push `dev/huan`
+- [x] **19/12** `quality.check` (mờ, quá xa, nghiêng) + test; ngưỡng lấy từ phân bố trên ảnh thật, ghi vào `DECISIONS.md`; mở PR
+- [x] **20/12** Dựng xương sống báo cáo `report/report.md` theo dàn ý `DESIGN.md` mục 6 (tiêu đề từng chương, ghi chú nguồn); push `dev/huan`
 
 ### Tuần 3 (21/12 → 27/12) — viết báo cáo
 - [ ] **21/12** Tham số PP2 + ngưỡng quality đã chốt
@@ -123,7 +123,7 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 
 ### Tuần 3 (21/12 → 27/12) — chốt số liệu, GUI
 - [ ] **21/12** Chạy lại `run_compare` sau khi Phi, Huấn chốt tham số → **`results/` bản dùng cho báo cáo**
-- [ ] **23/12** GUI hai cửa sổ trong `app/` (mở ảnh, chọn phương pháp từ `METHODS`, xem ảnh gốc / đã quét / cảnh báo; xem `DESIGN.md` mục 5) merge `main` — dừng tính năng
+- [x] **23/12** GUI hai cửa sổ trong `app/` (mở ảnh, chọn phương pháp từ `METHODS`, xem ảnh gốc / đã quét / cảnh báo; xem `DESIGN.md` mục 5) merge `main` — dừng tính năng
 - [ ] **25/12** Viết phần dữ liệu, đánh giá, GUI vào `report/sections/viet.md`
 - [ ] **26/12** Gửi Huấn
 - [ ] **27/12** Push `dev/viet`
