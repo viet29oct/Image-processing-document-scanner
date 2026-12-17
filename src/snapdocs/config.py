@@ -13,7 +13,10 @@ MAX_STORED_LONG_SIDE = 1600   # px, ảnh lưu trong data/raw
 
 WORK_LONG_SIDE = 800          # px, thu nhỏ trước khi detect rồi nhân toạ độ về ảnh gốc
 BLUR_KSIZE = (5, 5)
-CANNY_LOW, CANNY_HIGH = 50, 150
+CANNY_LOW, CANNY_HIGH = 10, 40
+CANNY_BLUR_KSIZE = (9, 9)     # riêng cho PP1: làm mờ mạnh hơn để bớt vân bàn, chữ
+CANNY_DILATE_KSIZE = 5        # ellipse; nối mép giấy bị đứt trước khi tìm contour
+QUAD_MIN_ANGLE, QUAD_MAX_ANGLE = 45, 135   # độ; PP1 loại tứ giác méo quá
 APPROX_EPS_RATIO = 0.02       # epsilon = ratio * chu vi contour
 MIN_AREA_RATIO = 0.20         # contour tài liệu chiếm >= 20% diện tích ảnh
 MORPH_KERNEL = (5, 5)         # ellipse
@@ -22,3 +25,14 @@ ADAPTIVE_BLOCK, ADAPTIVE_C = 35, 10
 CLAHE_CLIP, CLAHE_GRID = 2.0, (8, 8)   # giới hạn tương phản, số ô (ngang, dọc)
 
 CORRECT_TOL_RATIO = 0.02      # đúng khi sai số góc TB <= 2% độ dài đường chéo ảnh
+
+# PP2 (detect_threshold)
+THRESH_BLUR_KSIZE = (5, 5)
+THRESH_ADAPTIVE_BLOCK, THRESH_ADAPTIVE_C = 101, -10   # block lớn để vùng giấy sáng liền một khối
+THRESH_CLOSE_KSIZE = 5
+
+# Cảnh báo chất lượng (quality.check); ngưỡng đo trên 11 ảnh thật, xem DECISIONS.md 17/12
+BLUR_VAR_MIN = 300      # phương sai Laplacian (ảnh cạnh dài 800): ảnh nét 668–2971, làm mờ σ=2 ≤ 87
+DOC_AREA_MIN = 0.20     # tài liệu chiếm < 20% ảnh = quá xa (ảnh thật thấp nhất 26%)
+SKEW_RATIO_MIN = 0.75   # cạnh ngắn/dài của cặp cạnh đối < 0.75 = nghiêng mạnh (ảnh nghiêng 0.62–0.66, còn lại ≥ 0.86)
+EDGE_MARGIN = 0.01      # góc cách mép ảnh < 1% cạnh ảnh = sát/ngoài khung

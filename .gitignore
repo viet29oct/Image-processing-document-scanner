@@ -12,3 +12,6 @@ data/original/
 .env
 .claude/settings.local.json
 Thumbs.db
+
+# ảnh xem thử do check_canny_samples.py xuất ra
+experiments/canny_preview/
