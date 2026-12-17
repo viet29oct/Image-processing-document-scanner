@@ -76,23 +76,23 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 ## Kế hoạch của Huấn (luồng B + báo cáo chính)
 
 ### Tuần 1 (7/12 → 13/12) — PP2, ảnh
-- [ ] **7/12** `git merge origin/main` vào `dev/huan`, đổi remote sang tên repo mới, đọc `docs/DESIGN.md`; **push** (commit đầu tiên)
+- [x] **7/12** `git merge origin/main` vào `dev/huan`, đổi remote sang tên repo mới, đọc `docs/DESIGN.md`; **push** (đã merge mới nhất 17/12, chờ push)
 - [ ] **15/12** Chụp **toàn bộ** bộ ảnh: ≥ 40 ảnh, đủ 5 điều kiện, mỗi điều kiện ≥ 8; che thông tin cá nhân; gửi Việt
 - [x] **11/12** `detect_threshold.detect` (Otsu/Adaptive → closing → convex hull → 4 điểm) + test ảnh tổng hợp; chạy được qua `pipeline.scan`; mở PR
 - [ ] **18/12** Gán nhãn phần ảnh Việt chia cho mình (~1/3)
-- [ ] **13/12** Chạy PP2 trên ảnh thật: lưu 5 ảnh thành công + 3 thất bại, nhận xét vào `DECISIONS.md`; bảng nháp độ mờ (phương sai Laplacian) cho ≥ 10 ảnh rõ/mờ; push `dev/huan`
+- [x] **13/12** Chạy PP2 trên ảnh thật: lưu 5 ảnh thành công (`pp2_ok_*.jpg`) + 3 thất bại (`failures/threshold_*.jpg`), nhận xét vào `DECISIONS.md`; bảng nháp độ mờ (`experiments/results/quality_metrics.csv`) cho ≥ 10 ảnh rõ/mờ (17/12)
 
 ### Tuần 2 (14/12 → 20/12) — chất lượng, khung báo cáo
-- [ ] **18/12** Chỉnh tham số PP2 dựa trên `run_compare` (ghi lý do vào `DECISIONS.md`)
-- [x] **19/12** `quality.check` (mờ, quá xa, nghiêng) + test; ngưỡng lấy từ phân bố trên ảnh thật, ghi vào `DECISIONS.md`; mở PR
+- [ ] **18/12** Chỉnh tham số PP2 dựa trên `run_compare` (ghi lý do vào `DECISIONS.md`) *(tạm giữ tham số đến khi đủ ≥ 40 ảnh để tránh overfit trên 11 ảnh)*
+- [x] **19/12** `quality.check` (mờ, quá xa, nghiêng) + test; ngưỡng lấy từ phân bố trên ảnh thật, ghi vào `DECISIONS.md`; mở PR *(17/12: đã sửa lỗi biên ROI/suy biến và bổ sung test)*
 - [x] **20/12** Dựng xương sống báo cáo `report/report.md` theo dàn ý `DESIGN.md` mục 6 (tiêu đề từng chương, ghi chú nguồn); push `dev/huan`
 
 ### Tuần 3 (21/12 → 27/12) — viết báo cáo
 - [ ] **21/12** Tham số PP2 + ngưỡng quality đã chốt
 - [ ] **23/12** Mọi code của Huấn đã vào `main` (dừng tính năng)
-- [ ] **24/12** Viết chương 1–2 (mở đầu, cơ sở lý thuyết gắn với slide Ch2–Ch4; nêu phần ngoài slide)
-- [ ] **26/12** Viết phần PP2 + cảnh báo chất lượng; nhận phần của Phi và Việt
-- [ ] **27/12** Ghép bản v0; push `dev/huan`
+- [x] **24/12** Viết chương 1–2 (mở đầu, cơ sở lý thuyết gắn với slide Ch2–Ch4; nêu phần ngoài slide) *(17/12 trong `report/report.md`)*
+- [ ] **26/12** Viết phần PP2 + cảnh báo chất lượng; nhận phần của Phi và Việt *(17/12: đã viết xong phần PP2, quality và ghép phần của Phi; chờ phần của Việt)*
+- [ ] **27/12** Ghép bản v0; push `dev/huan` *(17/12: bản nháp v0 đã sẵn sàng tại `report/report.md`, chờ push và cập nhật số liệu 40 ảnh)*
 
 ### Tuần 4 (28/12 → 3/1) — hoàn thiện báo cáo
 - [ ] **30/12** Bản nháp **đầy đủ** (đủ 7 mục, không còn `CHƯA CÓ SỐ LIỆU`) giao Việt
