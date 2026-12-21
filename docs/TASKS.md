@@ -50,12 +50,12 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 - [x] **16/12** `enhance.enhance` (equalize, CLAHE, Otsu, Adaptive) + test
 - [x] **17/12** Script so sánh trước/sau trên ≥ 5 ảnh → `experiments/results/enhance_*.png`
 - [x] **18/12** Chỉnh tham số PP1 dựa trên kết quả `run_compare` (ghi lý do vào `DECISIONS.md`)
-- [ ] **19/12** Cùng nhóm quyết định có làm Hough không (ghi `DECISIONS.md`)
-- [ ] **20/12** Chốt PP1 + enhance, merge `main`; push `dev/phi`
+- [x] **19/12** Cùng nhóm quyết định có làm Hough không (ghi `DECISIONS.md`)
+- [x] **20/12** Chốt PP1 + enhance, merge `main`; push `dev/phi`
 
 ### Tuần 3 (21/12 → 27/12) — Hough (tuỳ chọn), viết phần của mình
 - [ ] **21/12** Tham số PP1 đã chốt (không đổi nữa)
-- [ ] **22/12** *(chỉ nếu quyết định làm)* `detect_hough.py` + thêm vào `METHODS` + test; Việt chạy lại `run_compare`
+- [x] **22/12** *(chỉ nếu quyết định làm)* `detect_hough.py` + thêm vào `METHODS` + test; Việt chạy lại `run_compare`
 - [ ] **23/12** Mọi code của Phi đã vào `main` (dừng tính năng)
 - [ ] **25/12** Viết phần kỹ thuật PP1, warp, enhance (Hough nếu có) vào `report/sections/phi.md`: mô tả đúng với code, hình/bảng từ `experiments/results/`, đánh dấu phần ngoài slide
 - [ ] **26/12** Gửi Huấn

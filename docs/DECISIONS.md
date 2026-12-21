@@ -33,3 +33,7 @@ Mỗi quyết định 3–4 dòng, thêm vào cuối. Mẫu: **ngày — quyết
 
 **2026-12-17 — Huấn rà soát PP2, `quality.py`, lưu ảnh mẫu PP2 và bảng nháp độ mờ** · lưu 5 ảnh PP2 đúng (`experiments/results/pp2_ok_*.jpg`) và 3 ảnh PP2 sai tiêu biểu (`experiments/failures/threshold_*.jpg`) · nguyên nhân sai chính: vật sáng chạm mép giấy bị gộp vào bao lồi (dây cáp trắng ở `nen-don-gian_001`), nền nhiều vật sáng/vật cắt ngang trang (`nen-phuc-tap_001`), và góc bị che (`che-goc`). Giữ nguyên tham số PP2 đến khi đủ ≥ 40 ảnh để tránh khớp quá mức trên 11 ảnh.
 · `quality.py`: kẹp vùng cắt ROI vào `[0, W] × [0, H]` tránh lỗi khi góc ngoài khung, chuẩn hoá 4 góc qua `order_points` và chặn chia cho 0 khi tứ giác suy biến; thêm `experiments/check_quality_metrics.py` sinh `experiments/results/quality_metrics.csv` (11 ảnh gốc + 11 bản mờ giả lập σ=2; sẽ chạy lại với `--blur-dir` khi có 2–3 ảnh chụp mờ thật).
+
+**2026-12-21 — Làm PP3 Hough** · Phi quyết định làm (`detect_hough.py`, trong `METHODS` là `hough`).
+· HoughLines lấy 20 đường mạnh nhất → ghép 2 cặp cạnh → 4 giao điểm → chọn theo độ trùng mép × căn(diện tích). Tham số chọn bằng quét lưới trên 11 ảnh (nên lạc quan): Canny 30/90, Gaussian 9×9, phiếu 0.12 × cạnh ngắn.
+· Kết quả: 5/11 (45,5%), khoảng 0,2 s/ảnh (PP1, PP2 khoảng 0,02 s). Đúng 2/3 che-goc và 1/1 nen-phuc-tap (PP1, PP2 đều 0); sai cả 3 nghieng-manh và thieu-sang. Kết quả nhạy với tham số (các bộ khác đạt 2–4/11).
