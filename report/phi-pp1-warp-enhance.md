@@ -50,3 +50,15 @@ Hình minh hoạ: `experiments/results/enhance_thieu-sang_001.png`.
 
 Hạn chế: che góc làm mất một đỉnh nên phương pháp dựa trên mép hầu như không tìm đúng; nền cùng
 màu giấy làm mép đứt. Tham số được chọn trên chính bộ ảnh này nên con số còn lạc quan.
+
+## 5. Phương pháp 3: Hough Line (phần ngoài slide nếu slide không dạy)
+
+1. Thu nhỏ, chuyển xám, Gaussian 9×9, Canny (30/90).
+2. `HoughLines`: mỗi điểm biên bỏ phiếu cho các đường (ρ, θ) đi qua nó; đường nhiều phiếu là đường thẳng
+   thật. Giữ 20 đường mạnh nhất, bỏ đường gần trùng.
+3. Ghép hai cặp đường gần song song, hai cặp cắt nhau ≥ 45°; tính 4 giao điểm.
+4. Loại tứ giác lõm, méo, quá nhỏ; chọn tứ giác có cạnh trùng mép nhiều nhất (nhân căn diện tích).
+
+Điểm mạnh: góc là giao của hai cạnh kéo dài nên suy ra được góc bị che (che góc 2/3, PP1 và PP2 0/3;
+nền phức tạp 1/1). Điểm yếu: chậm hơn khoảng 10 lần (≈ 0,2 s/ảnh), nhạy tham số, sai cả 3 ảnh nghiêng
+mạnh và ảnh thiếu sáng. Tổng 5/11 (45,5%), tạm thời, tham số chọn trên cùng bộ ảnh.

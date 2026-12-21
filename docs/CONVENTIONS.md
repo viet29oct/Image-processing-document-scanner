@@ -37,6 +37,9 @@ Tất cả phương pháp phải dùng chung cùng điều kiện đầu vào đ
 | `CANNY_LOW/HIGH` | 10 / 40 | Phương pháp 1; chỉnh ngày 16/12 trên 8 ảnh thật (DECISIONS.md) |
 | `CANNY_BLUR_KSIZE` | (9, 9) | Gaussian trước Canny (riêng PP1; `BLUR_KSIZE` cho phương pháp khác) |
 | `CANNY_DILATE_KSIZE` | 5 | Giãn mép (ellipse), sau đó lấy bao lồi của contour |
+| `HOUGH_CANNY_LOW/HIGH` | 30 / 90 | PP3 ngưỡng Canny |
+| `HOUGH_THRESHOLD_RATIO` | 0.12 | PP3 số phiếu tối thiểu / cạnh ngắn |
+| `HOUGH_MAX_LINES` | 20 | PP3 số đường mạnh nhất đem ghép |
 | `QUAD_MIN/MAX_ANGLE` | 45 / 135 | PP1 loại tứ giác có góc ngoài khoảng này |
 | `THRESH_ADAPTIVE_BLOCK / C` | 101 / −10 | PP2 Adaptive (block lớn để giấy liền một khối) |
 | `THRESH_CLOSE_KSIZE` | 5 | PP2 closing |

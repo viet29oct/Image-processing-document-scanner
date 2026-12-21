@@ -36,3 +36,8 @@ BLUR_VAR_MIN = 300      # phương sai Laplacian (ảnh cạnh dài 800): ảnh 
 DOC_AREA_MIN = 0.20     # tài liệu chiếm < 20% ảnh = quá xa (ảnh thật thấp nhất 26%)
 SKEW_RATIO_MIN = 0.75   # cạnh ngắn/dài của cặp cạnh đối < 0.75 = nghiêng mạnh (ảnh nghiêng 0.62–0.66, còn lại ≥ 0.86)
 EDGE_MARGIN = 0.01      # góc cách mép ảnh < 1% cạnh ảnh = sát/ngoài khung
+
+# PP3 (detect_hough)
+HOUGH_CANNY_LOW, HOUGH_CANNY_HIGH = 30, 90   # cao hơn PP1 để ít đường rác
+HOUGH_THRESHOLD_RATIO = 0.12   # số phiếu tối thiểu = tỉ lệ x cạnh ngắn ảnh
+HOUGH_MAX_LINES = 20
