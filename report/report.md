@@ -3,7 +3,7 @@
 **Môn học:** Nhập môn xử lý ảnh — Lớp D18CNPM1 — Nhóm 15  
 **Thành viên:** Huấn (báo cáo chính, PP2, cảnh báo chất lượng, dữ liệu ảnh), Phi (PP1, nắn phối cảnh, tăng cường ảnh), Việt (đánh giá thực nghiệm, công cụ gán nhãn, giao diện GUI, tổng hợp và duyệt báo cáo)
 
-> **Trạng thái bản thảo (v0 — 17/12/2026):** Đã hoàn thiện khung nội dung toàn bộ 7 chương, phần lý thuyết, PP1 (tích hợp từ `report/phi-pp1-warp-enhance.md`), PP2, cảnh báo chất lượng và số liệu thực nghiệm tạm trên 11/40 ảnh từ `experiments/results/summary.csv`. Các mục có ghi `CHƯA CÓ SỐ LIỆU` sẽ được cập nhật sau khi hoàn tất bộ dữ liệu ≥ 40 ảnh và chạy lại `experiments/run_compare.py` chốt số liệu (mốc 21/12/2026), cùng phần chi tiết dữ liệu/đánh giá/GUI từ Việt (`report/sections/viet.md`, mốc 26/12/2026).
+> **Trạng thái bản thảo (v0 — 17/12/2026):** Đã hoàn thiện khung nội dung toàn bộ 7 chương, phần lý thuyết, PP1 (tích hợp từ `report/sections/phi.md`), PP2, cảnh báo chất lượng và số liệu thực nghiệm tạm trên 11/40 ảnh từ `experiments/results/summary.csv`. Các mục có ghi `CHƯA CÓ SỐ LIỆU` sẽ được cập nhật sau khi hoàn tất bộ dữ liệu ≥ 40 ảnh và chạy lại `experiments/run_compare.py` chốt số liệu (mốc 21/12/2026), cùng phần chi tiết dữ liệu/đánh giá/GUI từ Việt (`report/sections/viet.md`, mốc 26/12/2026).
 
 ---
 
@@ -99,7 +99,7 @@ flowchart LR
 - Nếu không tìm thấy tứ giác hợp lệ, hàm trả về `None` (tính là thất bại khi đánh giá và sinh cảnh báo trên giao diện).
 
 ### 3.2. Phương pháp 1 (PP1): Canny + Contour + approxPolyDP
-*(Tổng hợp theo code `src/snapdocs/detect_canny.py` và bản nháp `report/phi-pp1-warp-enhance.md` của Phi)*
+*(Tổng hợp theo code `src/snapdocs/detect_canny.py` và bản nháp `report/sections/phi.md` của Phi)*
 
 **Ý tưởng:** Giấy và nền có sự chênh lệch độ sáng tại ranh giới, nên mép tài liệu xuất hiện rõ dưới dạng các cạnh mạnh.
 
@@ -142,7 +142,7 @@ $$W_{\text{out}} = \text{round}\big(\max(\|\text{TR} - \text{TL}\|,\ \|\text{BR}
 Kiểm tra điều kiện không suy biến ($W_{\text{out}} \ge 2$, $H_{\text{out}} \ge 2$, diện tích tứ giác $\ge 1$), sau đó ánh xạ 4 góc sang 4 đỉnh của hình chữ nhật đích `[(0,0), (W-1,0), (W-1,H-1), (0,H-1)]` bằng `cv2.getPerspectiveTransform` và `cv2.warpPerspective`.
 
 ### 3.5. Tăng cường ảnh sau quét (Enhance)
-*(Theo code `src/snapdocs/enhance.py` và bản nháp `report/phi-pp1-warp-enhance.md`)*
+*(Theo code `src/snapdocs/enhance.py` và bản nháp `report/sections/phi.md`)*
 
 Sau khi nắn phẳng, ảnh được chuyển xám và cho phép chọn một trong 4 chế độ tăng cường:
 
@@ -305,7 +305,7 @@ Dù cỡ mẫu hiện tại mới dừng ở 11 ảnh, kết quả chi tiết th
 ## Phụ lục
 
 ### A. Phân công công việc (Nhóm 15)
-- **Phi (nhánh `dev/phi`):** Khung kiến trúc hệ thống (`DESIGN.md`, `pipeline.py`, `methods.py`, `utils.py`), biến đổi phối cảnh (`warp.py`), PP1 (`detect_canny.py`), tăng cường ảnh (`enhance.py`), viết phần kỹ thuật PP1/warp/enhance (`report/phi-pp1-warp-enhance.md`).
+- **Phi (nhánh `dev/phi`):** Khung kiến trúc hệ thống (`DESIGN.md`, `pipeline.py`, `methods.py`, `utils.py`), biến đổi phối cảnh (`warp.py`), PP1 (`detect_canny.py`), tăng cường ảnh (`enhance.py`), viết phần kỹ thuật PP1/warp/enhance (`report/sections/phi.md`).
 - **Huấn (nhánh `dev/huan`):** Chụp bộ dữ liệu ảnh (≥ 40 ảnh theo 5 điều kiện + ảnh mờ thật), PP2 (`detect_threshold.py`), cảnh báo chất lượng ảnh (`quality.py`), viết báo cáo chính (`report/report.md`).
 - **Việt (nhánh `dev/viet`):** Quản lý dữ liệu & đặt tên chuẩn, công cụ gán nhãn (`experiments/annotate.py`), kịch bản đánh giá và sinh biểu đồ (`experiments/run_compare.py`), giao diện GUI (`app/main.py`), duyệt báo cáo và chuẩn bị slide.
 
