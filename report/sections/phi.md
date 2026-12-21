@@ -1,7 +1,7 @@
-# Phần của Phi: phương pháp 1, nắn phối cảnh, tăng cường ảnh
+# Phần của Phi: PP1, nắn phối cảnh, tăng cường ảnh, PP3 Hough
 
-> Bản nháp ngày 16/12, gửi Huấn trước 26/12. Số liệu lấy từ `experiments/results/summary.csv`
-> (11 ảnh); **phải cập nhật khi đủ 40 ảnh**.
+> Bản ngày 21/12, gửi Huấn trước 26/12. Số liệu lấy từ `experiments/results/summary.csv` (11 ảnh);
+> **phải cập nhật khi đủ 40 ảnh**. Đường dẫn hình tính từ thư mục `report/sections/`.
 
 ## 1. Phương pháp 1: Canny + Contour
 
@@ -33,25 +33,9 @@ Kích thước ảnh ra lấy theo cạnh dài hơn trong mỗi cặp cạnh đ�
 | Otsu | Một ngưỡng chung, chọn để phương sai giữa hai lớp lớn nhất | Ảnh thiếu sáng bị đen nửa trang |
 | Adaptive | Ngưỡng riêng theo vùng 35×35 | Đọc được kể cả khi sáng không đều |
 
-Hình minh hoạ: `experiments/results/enhance_thieu-sang_001.png`.
+Hình minh hoạ ở mục 6.
 
-## 4. Kết quả PP1 (tạm)
-
-Đúng khi sai số góc trung bình ≤ 2% đường chéo ảnh.
-
-| Điều kiện | Số ảnh | Đúng |
-|---|---|---|
-| Nền đơn giản | 3 | 3 |
-| Nền phức tạp | 1 | 0 |
-| Thiếu sáng | 1 | 1 |
-| Nghiêng mạnh | 3 | 1 |
-| Che góc | 3 | 0 |
-| **Tổng** | **11** | **5 (45,5%)** |
-
-Hạn chế: che góc làm mất một đỉnh nên phương pháp dựa trên mép hầu như không tìm đúng; nền cùng
-màu giấy làm mép đứt. Tham số được chọn trên chính bộ ảnh này nên con số còn lạc quan.
-
-## 5. Phương pháp 3: Hough Line (phần ngoài slide nếu slide không dạy)
+## 4. Phương pháp 3: Hough Line
 
 1. Thu nhỏ, chuyển xám, Gaussian 9×9, Canny (30/90).
 2. `HoughLines`: mỗi điểm biên bỏ phiếu cho các đường (ρ, θ) đi qua nó; đường nhiều phiếu là đường thẳng
@@ -62,3 +46,36 @@ màu giấy làm mép đứt. Tham số được chọn trên chính bộ ảnh 
 Điểm mạnh: góc là giao của hai cạnh kéo dài nên suy ra được góc bị che (che góc 2/3, PP1 và PP2 0/3;
 nền phức tạp 1/1). Điểm yếu: chậm hơn khoảng 10 lần (≈ 0,2 s/ảnh), nhạy tham số, sai cả 3 ảnh nghiêng
 mạnh và ảnh thiếu sáng. Tổng 5/11 (45,5%), tạm thời, tham số chọn trên cùng bộ ảnh.
+
+## 5. Kết quả (tạm, 11 ảnh)
+
+Đúng khi sai số góc trung bình ≤ 2% đường chéo ảnh.
+
+| Điều kiện | Số ảnh | PP1 Canny | PP3 Hough |
+|---|---|---|---|
+| Nền đơn giản | 3 | 3 | 2 |
+| Nền phức tạp | 1 | 0 | 1 |
+| Thiếu sáng | 1 | 1 | 0 |
+| Nghiêng mạnh | 3 | 1 | 0 |
+| Che góc | 3 | 0 | 2 |
+| **Tổng** | **11** | **5 (45,5%)** | **5 (45,5%)** |
+
+Hạn chế chung: tham số được chọn trên chính bộ ảnh này nên con số còn lạc quan; mỗi điều kiện có quá ít ảnh.
+
+**PP1 đúng và sai**
+
+![PP1 đúng](../../experiments/results/pp1_ok_nen-don-gian_002.jpg)
+![PP1 bắt nhầm khi che góc](../../experiments/failures/canny_che-goc_002.jpg)
+
+**Hough suy ra được góc bị che**
+
+![Hough, che góc](../../experiments/results/hough_ok_che-goc_001.jpg)
+![Hough sai khi nghiêng mạnh](../../experiments/failures/hough_nghieng-manh_005.jpg)
+
+(Ảnh trong `failures/`: xanh là góc chuẩn, đỏ là góc máy tìm.)
+
+## 6. So sánh tăng cường ảnh
+
+Thứ tự: ảnh nắn phẳng, equalize, CLAHE, Otsu, Adaptive.
+
+![Thiếu sáng](../../experiments/results/enhance_thieu-sang_001.png)
