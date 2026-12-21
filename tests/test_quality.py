@@ -43,3 +43,26 @@ def test_corner_on_edge_warns():
 
 def test_no_corners_warns():
     assert any("4 góc" in m for m in check(_page(), None))
+
+
+def test_empty_or_none_image_warns():
+    assert check(None, RECT) == ["Ảnh rỗng"]
+    assert check(np.empty((0, 0, 3), np.uint8), RECT) == ["Ảnh rỗng"]
+
+
+def test_unordered_corners_still_checked_correctly():
+    unordered = RECT[[2, 0, 3, 1]]
+    assert check(_page(), unordered) == []
+
+
+def test_out_of_bounds_corners_do_not_crash():
+    outside = np.array([[900, 700], [1100, 700], [1100, 900], [900, 900]], np.float32)
+    warns = check(_page(), outside)
+    assert any("mép" in m for m in warns)
+
+
+def test_degenerate_corners_do_not_divide_by_zero():
+    same_pt = np.array([[200, 200], [200, 200], [200, 200], [200, 200]], np.float32)
+    warns = check(_page(), same_pt)
+    assert any("nhỏ" in m for m in warns)
+    assert any("nghiêng" in m for m in warns)

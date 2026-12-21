@@ -129,6 +129,10 @@ def test_main_prints_table(tmp_path: Path, fake_methods, capsys) -> None:
 
 
 def test_main_empty_dir(tmp_path: Path, capsys) -> None:
-    code = run_compare.main(["--raw-dir", str(tmp_path / "none"), "--out-dir", str(tmp_path / "r")])
+    code = run_compare.main([
+        "--raw-dir", str(tmp_path / "none"),
+        "--out-dir", str(tmp_path / "r"),
+        "--failures-dir", str(tmp_path / "f"),
+    ])
     assert code == 0
     assert "Không có kết quả" in capsys.readouterr().out
