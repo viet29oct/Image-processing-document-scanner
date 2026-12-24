@@ -2,11 +2,12 @@ import cv2
 import numpy as np
 import pytest
 
+from snapdocs.config import WARP_FOCAL_RATIO
 from snapdocs.warp import warp
 
 
 def test_warp_output_dimensions():
-    """Kiểm tra kích thước đầu ra theo hình chữ nhật thẳng, xoay và hình thang phối cảnh."""
+    """Kiểm tra kích thước đầu ra theo hình chữ nhật chụp thẳng và xoay."""
     img = np.zeros((500, 700, 3), dtype=np.uint8)
 
     # Hình chữ nhật thẳng 300x200
@@ -24,12 +25,45 @@ def test_warp_output_dimensions():
     out_rot = warp(img, rotated)
     assert out_rot.shape == (220, 320, 3)
 
-    # Hình thang phối cảnh: rộng trên 200, rộng dưới hypot(260, 30); cao trái/phải
-    trap = np.array([[100, 50], [300, 50], [330, 200], [70, 230]], dtype=np.float32)
-    expected_w = round(max(200.0, np.hypot(260, 30)))
-    expected_h = round(max(np.hypot(30, 180), np.hypot(30, 150)))
-    out_trap = warp(img, trap)
-    assert out_trap.shape == (expected_h, expected_w, 3)
+
+def _photograph(page_w, page_h, tilt_deg, spin_deg, image_wh=(1200, 1600), distance=2.2, focal=None):
+    """4 góc của trang page_w x page_h khi camera thật (có phối cảnh) chụp nghiêng tilt độ."""
+    w, h = image_wh
+    f = (focal or WARP_FOCAL_RATIO) * max(w, h)
+    x, y = page_w / 2, page_h / 2
+    pts = np.array([[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0]], float)
+    t, s = np.deg2rad([tilt_deg, spin_deg])
+    spin = np.array([[np.cos(s), -np.sin(s), 0], [np.sin(s), np.cos(s), 0], [0, 0, 1]])
+    tilt = np.array([[1, 0, 0], [0, np.cos(t), -np.sin(t)], [0, np.sin(t), np.cos(t)]])
+    cam = pts @ spin.T @ tilt.T + [0, 0, distance]
+    return (cam[:, :2] / cam[:, 2:] * f + [w / 2, h / 2]).astype(np.float32)
+
+
+@pytest.mark.parametrize("tilt", [0, 30, 55, -55])
+@pytest.mark.parametrize("spin", [0, 20])
+@pytest.mark.parametrize("page", [(1.0, 1.414), (1.414, 1.0)])
+def test_warp_keeps_page_aspect_when_tilted(page, tilt, spin):
+    """Trang A4 dọc/ngang chụp nghiêng vẫn ra đúng tỉ lệ, không bị bẹt."""
+    corners = _photograph(*page, tilt, spin)
+    out = warp(np.zeros((1600, 1200, 3), np.uint8), corners)
+    assert max(out.shape[:2]) / min(out.shape[:2]) == pytest.approx(1.414, rel=0.01)
+    if spin == 0:  # trang vừa xoay vừa nghiêng nhiều: order_points có thể chọn góc khác làm TL (xoay 90 độ)
+        assert (out.shape[1] > out.shape[0]) == (page[0] > page[1])
+
+
+def test_warp_aspect_tolerates_wrong_focal():
+    """Tiêu cự thật lệch 15% so với giả định thì tỉ lệ vẫn lệch không quá 15%."""
+    for k in (0.85, 1.15):
+        corners = _photograph(1.0, 1.414, 50, 0, focal=WARP_FOCAL_RATIO * k)
+        out = warp(np.zeros((1600, 1200, 3), np.uint8), corners)
+        assert out.shape[1] / out.shape[0] == pytest.approx(1 / 1.414, rel=0.15)
+
+
+def test_warp_output_never_explodes():
+    """Tứ giác bắt nhầm, rất méo không được làm ảnh ra lớn bất thường."""
+    corners = np.array([[10, 10], [1190, 20], [640, 60], [600, 60]], np.float32)
+    out = warp(np.zeros((1600, 1200, 3), np.uint8), corners)
+    assert max(out.shape[:2]) <= 3 * 1200
 
 
 def test_warp_perspective_corner_accuracy():

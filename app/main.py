@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from snapdocs import methods, pipeline  # noqa: E402
 
 PANEL = (520, 520)  # khung hiển thị tối đa
+COMPARE_PANEL = (300, 290)  # khung nhỏ trong cửa sổ so sánh
 ENHANCE_MODES = ["(không)", "adaptive", "clahe", "equalize", "otsu"]
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".bmp"}
 
@@ -54,6 +55,7 @@ class App(tk.Tk):
         self.method = tk.StringVar(value=next(iter(methods.METHODS)))
         self.enh = tk.StringVar(value="adaptive")
         self._photos = []
+        self._compare_win: tk.Toplevel | None = None
         self._build()
         self.load_folder(folder)
 
@@ -153,11 +155,32 @@ class App(tk.Tk):
     def compare(self):
         if self.image is None:
             return
-        rows = []
-        for key, label in methods.LABELS.items():
+        """Mở cửa sổ đặt cạnh nhau: mỗi phương pháp một cột, trên là 4 góc, dưới là ảnh nắn phẳng."""
+        if self._compare_win is not None:
+            self._compare_win.destroy()
+        win = self._compare_win = tk.Toplevel(self)
+        sel = self.listbox.curselection()
+        win.title("So sánh các phương pháp" + (f" — {self.paths[sel[0]].name}" if sel else ""))
+        win.photos = []  # giữ tham chiếu để Tk không xoá ảnh
+        for col, (key, label) in enumerate(methods.LABELS.items()):
             r = pipeline.scan(self.image, key, None, check_quality=False)
-            rows.append(f"{label}: {'tìm thấy' if r.found else 'không tìm thấy'}" + (f" ({'; '.join(r.errors)})" if r.errors else ""))
-        self._text("\n".join(rows))
+            ttk.Label(win, text=label, font=("", 10, "bold")).grid(row=0, column=col, pady=(8, 2))
+            self._compare_cell(win, 1, col, draw_corners(self.image, r.corners), "")
+            self._compare_cell(win, 2, col, r.warped, "; ".join(r.errors) or "Không tìm thấy 4 góc")
+            win.columnconfigure(col, weight=1)
+        ttk.Label(win, text="Ứng dụng không tự biết phương pháp nào đúng: "
+                            "hãy xem khung xanh có trùng mép giấy không.").grid(
+            row=3, column=0, columnspan=len(methods.LABELS), pady=8)
+
+    @staticmethod
+    def _compare_cell(win: tk.Toplevel, row: int, col: int, image: np.ndarray | None, missing: str):
+        cell = ttk.Label(win, anchor="center", relief="groove")
+        if image is None:
+            cell.config(text=missing, wraplength=COMPARE_PANEL[0] - 20)
+        else:
+            win.photos.append(to_photo(image, COMPARE_PANEL))
+            cell.config(image=win.photos[-1])
+        cell.grid(row=row, column=col, padx=4, pady=4, sticky="nsew")
 
     def save(self):
         r = self.result
