@@ -1,7 +1,6 @@
 # Phần của Phi: PP1, nắn phối cảnh, tăng cường ảnh, PP3 Hough
 
-> Bản ngày 21/12, gửi Huấn trước 26/12. Số liệu lấy từ `experiments/results/summary.csv` (11 ảnh);
-> **phải cập nhật khi đủ 40 ảnh**. Đường dẫn hình tính từ thư mục `report/sections/`.
+> Bản ngày 24/12, gửi Huấn trước 26/12. Số liệu lấy từ `experiments/results/summary.csv` (40 ảnh, chạy 24/12). Đường dẫn hình tính từ thư mục `report/sections/`.
 
 ## 1. Phương pháp 1: Canny + Contour
 
@@ -43,24 +42,43 @@ Hình minh hoạ ở mục 6.
 3. Ghép hai cặp đường gần song song, hai cặp cắt nhau ≥ 45°; tính 4 giao điểm.
 4. Loại tứ giác lõm, méo, quá nhỏ; chọn tứ giác có cạnh trùng mép nhiều nhất (nhân căn diện tích).
 
-Điểm mạnh: góc là giao của hai cạnh kéo dài nên suy ra được góc bị che (che góc 2/3, PP1 và PP2 0/3;
-nền phức tạp 1/1). Điểm yếu: chậm hơn khoảng 10 lần (≈ 0,2 s/ảnh), nhạy tham số, sai cả 3 ảnh nghiêng
-mạnh và ảnh thiếu sáng. Tổng 5/11 (45,5%), tạm thời, tham số chọn trên cùng bộ ảnh.
+Điểm mạnh: góc là giao của hai cạnh kéo dài nên suy ra được góc bị che (che góc 5/9, PP1 và PP2 0/9).
+Điểm yếu: chậm hơn khoảng 6 lần (≈ 120 ms/ảnh so với 20 ms), nhạy tham số, sai cả 8 ảnh nghiêng mạnh.
 
-## 5. Kết quả (tạm, 11 ảnh)
+## 5. Kết quả (40 ảnh)
 
-Đúng khi sai số góc trung bình ≤ 2% đường chéo ảnh.
+Đúng khi sai số góc trung bình ≤ 2% đường chéo ảnh. Số ảnh đúng trên số ảnh của điều kiện:
 
-| Điều kiện | Số ảnh | PP1 Canny | PP3 Hough |
-|---|---|---|---|
-| Nền đơn giản | 3 | 3 | 2 |
-| Nền phức tạp | 1 | 0 | 1 |
-| Thiếu sáng | 1 | 1 | 0 |
-| Nghiêng mạnh | 3 | 1 | 0 |
-| Che góc | 3 | 0 | 2 |
-| **Tổng** | **11** | **5 (45,5%)** | **5 (45,5%)** |
+| Điều kiện | Số ảnh | PP1 Canny | PP2 Adaptive | PP2 Otsu | PP3 Hough |
+|---|---|---|---|---|---|
+| Nền đơn giản | 8 | **6** | 5 | 3 | 2 |
+| Nền phức tạp | 8 | 1 | 0 | 0 | 1 |
+| Thiếu sáng | 7 | 3 | 4 | 1 | **5** |
+| Nghiêng mạnh | 8 | 4 | **7** | **7** | 0 |
+| Che góc | 9 | 0 | 0 | 0 | **5** |
+| **Tổng** | **40** | 14 (35,0%) | **16 (40,0%)** | 11 (27,5%) | 13 (32,5%) |
 
-Hạn chế chung: tham số được chọn trên chính bộ ảnh này nên con số còn lạc quan; mỗi điều kiện có quá ít ảnh.
+**Đo trên ảnh chưa dùng khi chỉnh tham số.** Tham số của cả bốn phương pháp được chọn trên 11 ảnh đầu.
+29 ảnh còn lại (chụp sau) là phép thử độc lập:
+
+| | 11 ảnh đã dùng chỉnh | 29 ảnh chưa dùng |
+|---|---|---|
+| PP1 Canny | 5 (45%) | 9 (31%) |
+| PP2 Adaptive | 5 (45%) | 11 (38%) |
+| PP2 Otsu | 4 (36%) | 7 (24%) |
+| PP3 Hough | 5 (45%) | 8 (28%) |
+
+Cả bốn đều giảm khi sang ảnh mới: con số trên bộ dùng để chỉnh tham số là lạc quan.
+
+Nhận xét theo điều kiện:
+- **Che góc**: chỉ Hough làm được, vì dựng góc từ giao của hai cạnh kéo dài. Ba phương pháp còn lại
+  cần thấy cả 4 đỉnh nên 0/9.
+- **Nghiêng mạnh**: PP2 gần như tốt hoàn toàn (7/8) vì vùng giấy sáng vẫn liền một khối; Hough 0/8.
+- **Nền phức tạp** (giấy đặt trên tờ lịch nhiều màu): cả bốn đều yếu, tốt nhất 1/8.
+- Không phương pháp nào thắng ở mọi điều kiện, nên đề xuất chọn theo hoàn cảnh hoặc kết hợp.
+
+Hạn chế: mỗi điều kiện chỉ 7 đến 9 ảnh; nhãn 4 góc do AI gợi ý rồi tự kiểm bằng mắt, chưa có người rà độc lập;
+ở ảnh che góc, góc bị che được suy ra từ hai cạnh kéo dài nên nhãn kém chắc hơn ảnh bình thường.
 
 **PP1 đúng và sai**
 
