@@ -44,3 +44,9 @@ Mỗi quyết định 3–4 dòng, thêm vào cuối. Mẫu: **ngày — quyết
 · Kiểm ngưỡng cảnh báo bằng ảnh mờ thật: Laplacian 73,7 / 126,5 / 160,0, đều dưới `BLUR_VAR_MIN = 300`; ảnh nét thấp nhất 509. Ngưỡng 300 giữ nguyên. Tỉ lệ cạnh của 7/8 ảnh nghiêng mạnh trong 0,51–0,66 (< 0,75); nghieng-manh_003 là 0,89 nên không bị cảnh báo nghiêng.
 · Tham số các phương pháp giữ nguyên, chưa chỉnh lại trên 40 ảnh (chỉnh trên toàn bộ thì không còn ảnh độc lập để đo).
 · Thử hạ `MIN_AREA_RATIO` 0,20 → 0,15 / 0,10 (2 ảnh nen-phuc-tap có giấy < 20%): nhóm nền phức tạp không tăng ảnh nào, PP1 giảm còn 13 / 12 ảnh đúng. Giữ 0,20.
+
+**2026-12-25 — Sửa ảnh quét bị bẹt và nút so sánh** (sửa lỗi, không đổi bước tìm góc nên số liệu so sánh giữ nguyên)
+· `warp`: tỉ lệ trang suy từ phép phối cảnh thay cho cạnh đo trên ảnh. Tiêu cự giả định 0,75 × cạnh dài (EXIF đã mất nên không kiểm trực tiếp được). Trên 40 nhãn, lệch so với A4 giảm TB 6,4% → 2,3%, số ảnh lệch ≤ 5%: 20 → 37. Còn lệch: nghieng-manh_003/_004/_005. Không ép cứng khổ A4 để vẫn quét được giấy khổ khác.
+· Không tự ước lượng tiêu cự từ từng ảnh: thử thì không ổn định (nhiều ảnh chụp thẳng ra kết quả vô nghĩa).
+· GUI: "So sánh các phương pháp" mở cửa sổ hiện 4 góc + ảnh nắn của từng phương pháp, thay cho dòng chữ "tìm thấy" (dễ hiểu nhầm là đúng).
+· Hạn chế có sẵn: trang ngang vừa xoay vừa nghiêng nhiều có thể ra ảnh xoay 90°, do `order_points` chọn góc trên-trái theo vị trí trên ảnh.

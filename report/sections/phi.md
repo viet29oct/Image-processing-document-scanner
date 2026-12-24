@@ -21,7 +21,10 @@
 
 Ảnh chụp chéo biến hình chữ nhật thành tứ giác. Phép biến đổi phối cảnh là ma trận 3×3 (8 ẩn),
 giải từ 4 cặp điểm tương ứng (`getPerspectiveTransform`), sau đó `warpPerspective`.
-Kích thước ảnh ra lấy theo cạnh dài hơn trong mỗi cặp cạnh đối diện.
+Nếu lấy kích thước ảnh ra theo cạnh đo trên ảnh thì trang chụp nghiêng bị bẹt, vì cạnh ở xa bị co ngắn.
+Do đó tỉ lệ rộng/cao được suy từ ma trận phối cảnh: đưa gốc về giữa ảnh, chia cho tiêu cự (giả định
+0,75 × cạnh dài ảnh), rồi lấy tỉ số độ dài hai cột đầu của ma trận. Trên 40 ảnh, độ lệch trung bình so với
+khổ A4 giảm từ 6,4% xuống 2,3%; 37/40 ảnh lệch không quá 5% (trước là 20/40).
 
 ## 3. Tăng cường ảnh sau scan
 

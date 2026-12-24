@@ -24,6 +24,10 @@ MORPH_CLOSE_ITER = 2
 ADAPTIVE_BLOCK, ADAPTIVE_C = 35, 10
 CLAHE_CLIP, CLAHE_GRID = 2.0, (8, 8)   # giới hạn tương phản, số ô (ngang, dọc)
 
+# Nắn phẳng (warp)
+WARP_FOCAL_RATIO = 0.75       # tiêu cự / cạnh dài ảnh: giả định camera chính điện thoại (~26 mm), ảnh chưa cắt
+WARP_MAX_STRETCH = 3.0        # tỉ lệ khôi phục lệch hơn 3 lần so với cạnh đo được thì bỏ, dùng cạnh đo
+
 CORRECT_TOL_RATIO = 0.02      # đúng khi sai số góc TB <= 2% độ dài đường chéo ảnh
 
 # PP2 (detect_threshold)

@@ -3,7 +3,7 @@
 **Môn học:** Nhập môn xử lý ảnh — Lớp D18CNPM1 — Nhóm 15  
 **Thành viên:** Huấn (báo cáo chính, PP2, cảnh báo chất lượng, dữ liệu ảnh), Phi (PP1, nắn phối cảnh, tăng cường ảnh), Việt (đánh giá thực nghiệm, công cụ gán nhãn, giao diện GUI, tổng hợp và duyệt báo cáo)
 
-> **Trạng thái bản thảo (v0.1 — 24/12/2026):** Đã cập nhật toàn bộ số liệu theo bộ 40 ảnh (`experiments/results/`, chạy 24/12/2026) và thêm PP3 Hough. Còn thiếu: phần chi tiết dữ liệu/đánh giá/GUI từ Việt (`report/sections/viet.md`), ảnh chụp màn hình GUI, và một thành viên rà lại nhãn 4 góc.
+> **Trạng thái bản thảo (v0.1 — 24/12/2026):** Đã cập nhật toàn bộ số liệu theo bộ 40 ảnh (`experiments/results/`, chạy 24/12/2026) và thêm PP3 Hough. Còn thiếu: phần chi tiết dữ liệu/đánh giá/GUI từ Việt (`report/sections/viet.md`), và một thành viên rà lại nhãn 4 góc.
 
 ---
 
@@ -148,9 +148,14 @@ flowchart LR
 ### 3.5. Hiệu chỉnh phối cảnh (Perspective Warp)
 *(Theo code `src/snapdocs/warp.py`)*
 
-Từ 4 góc đã sắp thứ tự `(TL, TR, BR, BL)`, kích thước trang đầu ra được tính theo cạnh lớn hơn của mỗi cặp cạnh đối diện để tránh nén mất chi tiết:
-$$W_{\text{out}} = \text{round}\big(\max(\|\text{TR} - \text{TL}\|,\ \|\text{BR} - \text{BL}\|)\big), \quad H_{\text{out}} = \text{round}\big(\max(\|\text{BL} - \text{TL}\|,\ \|\text{BR} - \text{TR}\|)\big)$$
-Kiểm tra điều kiện không suy biến ($W_{\text{out}} \ge 2$, $H_{\text{out}} \ge 2$, diện tích tứ giác $\ge 1$), sau đó ánh xạ 4 góc sang 4 đỉnh của hình chữ nhật đích `[(0,0), (W-1,0), (W-1,H-1), (0,H-1)]` bằng `cv2.getPerspectiveTransform` và `cv2.warpPerspective`.
+Từ 4 góc đã sắp thứ tự `(TL, TR, BR, BL)`, ảnh được ánh xạ sang hình chữ nhật đích bằng `cv2.getPerspectiveTransform` và `cv2.warpPerspective`. Điểm cần chú ý là **kích thước của hình chữ nhật đích**.
+
+Nếu lấy thẳng độ dài cạnh đo trên ảnh, trang chụp nghiêng sẽ bị bẹt, vì cạnh hướng ra xa camera bị co ngắn. Vì vậy tỉ lệ rộng/cao được suy từ chính phép phối cảnh:
+1. Đưa gốc toạ độ về giữa ảnh, chia toạ độ cho tiêu cự $f$ (tính bằng pixel).
+2. Tính ma trận $H$ biến hình vuông đơn vị thành 4 góc giấy. Hai cột đầu $h_1, h_2$ là hướng của cạnh ngang và cạnh dọc trong không gian camera, nên $\text{rộng}/\text{cao} = \|h_1\| / \|h_2\|$.
+3. Giữ cạnh có nhiều chi tiết hơn, kéo dài cạnh bị co cho đúng tỉ lệ. Nếu phải kéo quá 3 lần (tứ giác bắt nhầm) thì dùng cạnh đo được.
+
+Tiêu cự được **giả định** bằng `0,75` × cạnh dài ảnh (`WARP_FOCAL_RATIO`, cỡ camera chính của điện thoại), vì ảnh không còn thông tin EXIF. Kiểm trên 40 ảnh với góc nhãn, so với tỉ lệ khổ A4 ($1:\sqrt2$): độ lệch trung bình giảm từ `6,4%` xuống `2,3%`; số ảnh lệch không quá 5% tăng từ 20 lên 37. Ba ảnh còn lệch là `nghieng-manh_003`, `_004`, `_005`. Cách này giả định ảnh chưa bị cắt (quang tâm ở giữa ảnh).
 
 ### 3.6. Tăng cường ảnh sau quét (Enhance)
 *(Theo code `src/snapdocs/enhance.py` và bản nháp `report/sections/phi.md`)*
@@ -300,7 +305,11 @@ Tính với 4 góc nhãn chuẩn (`experiments/results/quality_metrics.csv`). Ba
 - **Khung điều khiển bên trái:** Mở thư mục hoặc chọn từng ảnh lẻ (hỗ trợ đường dẫn tiếng Việt qua `np.fromfile` + `cv2.imdecode`), danh sách ảnh, chọn phương pháp phát hiện đọc động từ `methods.LABELS` (PP1 Canny, PP2 Adaptive, PP2 Otsu, PP3 Hough), chọn chế độ tăng cường (`(không)`, `adaptive`, `clahe`, `equalize`, `otsu`), cùng các nút **Quét**, **Lưu kết quả** (PNG) và **So sánh các phương pháp**.
 - **Khung hiển thị bên phải:** Song song hai khung hình gồm **Ảnh gốc kèm 4 góc** (`TL/TR/BR/BL` và khung tứ giác xanh) và **Ảnh đã quét** (sau nắn phối cảnh và tăng cường); phía dưới là hộp văn bản hiển thị cảnh báo chất lượng từ `quality.check` và thông báo lỗi nếu có.
 
-*(Ảnh chụp màn hình giao diện ứng dụng sẽ bổ sung vào bản nháp đầy đủ 30/12)*
+![Cửa sổ chính](../experiments/results/gui_main.png)
+
+Nút **So sánh các phương pháp** mở cửa sổ đặt cạnh nhau 4 góc và ảnh nắn phẳng của từng phương pháp. Ví dụ dưới đây Hough lấy nhầm mép phía sau tờ giấy, ba phương pháp còn lại đúng:
+
+![Cửa sổ so sánh](../experiments/results/gui_compare.png)
 
 ### 7.2. Kết luận và hướng phát triển
 - **Kết luận định lượng:** Trên 40 ảnh, PP2 Adaptive đúng nhiều nhất (16/40, 40,0%), tiếp theo là PP1 Canny (14/40, 35,0%), PP3 Hough (13/40, 32,5%) và PP2 Otsu (11/40, 27,5%). Không phương pháp nào tốt nhất ở mọi điều kiện: PP1 hợp nền đơn giản, PP2 hợp ảnh nghiêng, Hough hợp ảnh che góc và thiếu sáng. Nền phức tạp chưa được giải quyết.

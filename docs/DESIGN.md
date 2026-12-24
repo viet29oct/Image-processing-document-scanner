@@ -54,7 +54,7 @@ Phần riêng:
 - **PP3 (hough, tuỳ chọn):** Canny → HoughLinesP → gom 2 nhóm đường theo góc → chọn 2 cạnh ngoài cùng mỗi nhóm → 4 giao điểm.
 
 ### warp
-Kích thước đầu ra: rộng = max(|TR−TL|, |BR−BL|), cao = max(|BL−TL|, |BR−TR|). `getPerspectiveTransform(corners, dst)` → `warpPerspective`.
+Kích thước đầu ra: bắt đầu từ rộng = max(|TR−TL|, |BR−BL|), cao = max(|BL−TL|, |BR−TR|), rồi kéo dài cạnh bị co ngắn cho đúng tỉ lệ trang (`page_aspect`, giả định tiêu cự `WARP_FOCAL_RATIO`). `getPerspectiveTransform(corners, dst)` → `warpPerspective`.
 
 ### quality
 Trả về danh sách chuỗi ngắn để GUI hiển thị, ví dụ `"Ảnh mờ"`, `"Tài liệu quá nhỏ (quá xa)"`, `"Tài liệu nghiêng mạnh"`, `"Không tìm thấy tài liệu"`. Chỉ số gợi ý: phương sai Laplacian (mờ), diện tích tứ giác / diện tích ảnh (xa), góc trong lệch 90° lớn nhất (nghiêng). Ngưỡng lấy từ phân bố trên ảnh thật.
