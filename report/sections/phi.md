@@ -74,10 +74,11 @@ Nhận xét theo điều kiện:
 - **Che góc**: chỉ Hough làm được, vì dựng góc từ giao của hai cạnh kéo dài. Ba phương pháp còn lại
   cần thấy cả 4 đỉnh nên 0/9.
 - **Nghiêng mạnh**: PP2 gần như tốt hoàn toàn (7/8) vì vùng giấy sáng vẫn liền một khối; Hough 0/8.
+- **Nền đơn giản**: Hough chỉ 2/8 vì hay bắt mép ghế thay cho mép giấy.
 - **Nền phức tạp** (giấy đặt trên tờ lịch nhiều màu): cả bốn đều yếu, tốt nhất 1/8.
 - Không phương pháp nào thắng ở mọi điều kiện, nên đề xuất chọn theo hoàn cảnh hoặc kết hợp.
 
-Hạn chế: mỗi điều kiện chỉ 7 đến 9 ảnh; nhãn 4 góc do AI gợi ý rồi tự kiểm bằng mắt, chưa có người rà độc lập;
+Hạn chế: mỗi điều kiện chỉ 7 đến 9 ảnh; nhãn 4 góc của 29 ảnh mới do công cụ AI tạo và soát, chưa có thành viên nào rà;
 ở ảnh che góc, góc bị che được suy ra từ hai cạnh kéo dài nên nhãn kém chắc hơn ảnh bình thường.
 
 **PP1 đúng và sai**

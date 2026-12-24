@@ -43,7 +43,7 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 - [x] **8/12** `warp.warp` + test: kích thước đầu ra đúng, góc tổng hợp sai số < 1 px
 - [x] **10/12** `detect_canny.detect` (Canny → contour → approxPolyDP) + test ảnh tổng hợp; chạy được qua `pipeline.scan`
 - [x] **11/12** PR warp + PP1 vào `main`, test qua
-- [x] **18/12** Gán nhãn phần ảnh Việt chia cho mình (~1/3) (Phi, 24/12: gán đủ 40 ảnh, còn chờ người rà)
+- [x] **18/12** Gán nhãn phần ảnh Việt chia cho mình (~1/3) (24/12: AI gán 29 ảnh mới, đủ 40 nhãn; **chờ thành viên rà** bằng `annotate.py --redo`)
 - [x] **13/12** Chạy PP1 trên ảnh thật: lưu 5 ảnh thành công + 3 thất bại, nhận xét ngắn vào `DECISIONS.md`; push `dev/phi`
 
 ### Tuần 2 (14/12 → 20/12) — enhance, chỉnh PP1
@@ -54,9 +54,9 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 - [x] **20/12** Chốt PP1 + enhance, merge `main`; push `dev/phi`
 
 ### Tuần 3 (21/12 → 27/12) — Hough (tuỳ chọn), viết phần của mình
-- [ ] **21/12** Tham số PP1 đã chốt (không đổi nữa)
+- [x] **21/12** Tham số PP1 đã chốt (không đổi nữa)
 - [x] **22/12** *(chỉ nếu quyết định làm)* `detect_hough.py` + thêm vào `METHODS` + test; Việt chạy lại `run_compare`
-- [ ] **23/12** Mọi code của Phi đã vào `main` (dừng tính năng)
+- [x] **23/12** Mọi code của Phi đã vào `main` (dừng tính năng)
 - [x] **25/12** Viết phần kỹ thuật PP1, warp, enhance (Hough nếu có) vào `report/sections/phi.md`: mô tả đúng với code, hình/bảng từ `experiments/results/`, đánh dấu phần ngoài slide
 - [ ] **26/12** Gửi Huấn
 - [ ] **27/12** Push `dev/phi`; kiểm tra README mục "Bắt đầu nhanh" chạy được từ clone mới (đã thử 17/12 trên clone sạch: cài, 63 test, `run_compare` đều chạy; thử lại 27/12)
@@ -122,7 +122,7 @@ Phụ thuộc chính: **ảnh và nhãn (tuần 1)** là đầu vào của `run_
 - [ ] **20/12** `results/` bản v1, merge `main`; push `dev/viet`
 
 ### Tuần 3 (21/12 → 27/12) — chốt số liệu, GUI
-- [ ] **21/12** Chạy lại `run_compare` sau khi Phi, Huấn chốt tham số → **`results/` bản dùng cho báo cáo**
+- [x] *(24/12, Phi chạy trên 40 ảnh)* **21/12** Chạy lại `run_compare` sau khi Phi, Huấn chốt tham số → **`results/` bản dùng cho báo cáo**
 - [x] **23/12** GUI hai cửa sổ trong `app/` (mở ảnh, chọn phương pháp từ `METHODS`, xem ảnh gốc / đã quét / cảnh báo; xem `DESIGN.md` mục 5) merge `main` — dừng tính năng
 - [ ] **25/12** Viết phần dữ liệu, đánh giá, GUI vào `report/sections/viet.md`
 - [ ] **26/12** Gửi Huấn
